@@ -3,7 +3,7 @@
     "title": "Pi-hole Setup",
     "date": "2025-12",
     "description": "Pi-hole Setup, Logging/Backup-Strategien und robuste DNS-Konfiguration (FritzBox, statische IPs, etc.).",
-    "image": "assets/images/projects/pi-hole.png",
+    "image": "assets/images/projects/pi-hole-cover.webp",
     "github": "",
     "visibility": "public",
     "tags": [
@@ -12,7 +12,9 @@
       "DNS"
     ],
     "kind": "project",
-    "pinned": false
+    "pinned": false,
+    "imageAlt": "Illustration eines Einplatinencomputers mit Netzwerkanschluss",
+    "imageCaption": "Illustration · KI-generiert"
   },
   "meta": {
     "title": "Pi-hole Setup",
@@ -26,8 +28,9 @@
     ],
     "stack": "Raspberry Pi / Pi-hole / FRITZ!Box",
     "cover": {
-      "src": "../assets/images/projects/pi-hole.png",
-      "alt": "Pi-hole Setup"
+      "src": "../assets/images/projects/pi-hole-cover.webp",
+      "alt": "Illustration eines Einplatinencomputers mit Netzwerkanschluss",
+      "caption": "Illustration · KI-generiert"
     },
     "content": "Öffentliche Projektdokumentation; eigener Code nicht veröffentlicht"
   },

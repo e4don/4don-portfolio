@@ -119,6 +119,8 @@ function buildCard(slug, projectJson, warnings) {
     date,
     description,
     image,
+    ...(card.imageAlt ? { imageAlt: cleanString(card.imageAlt) } : {}),
+    ...(card.imageCaption ? { imageCaption: cleanString(card.imageCaption) } : {}),
     url: `projects/project.html?slug=${encodeURIComponent(slug)}`,
     github: github || '',
     visibility,

@@ -1,35 +1,6 @@
 /* 4DON Digital Lab — landing page only.
    Keep the shared Massively shell, sticky navigation and language toggle intact. */
 
-.digital-lab-home #header {
-  width: calc(100% - 4rem);
-  max-width: 72rem;
-  height: auto;
-  padding: 1.65rem 0;
-  margin: 0 auto;
-  align-items: flex-start;
-}
-
-.digital-lab-home #header .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0;
-  border: 0 !important;
-  font-size: 1.85rem;
-  letter-spacing: 0.13em;
-}
-
-.digital-lab-home #header .logo img {
-  flex: 0 0 auto;
-  width: 2rem;
-  height: 2rem;
-}
-
-.digital-lab-home #nav {
-  margin: 0 auto;
-}
-
 /* Dark editorial hero — the existing 4DON photography and accent palette. */
 .digital-lab-home #main > .lab-hero {
   display: grid;
@@ -37,7 +8,7 @@
   align-items: center;
   gap: clamp(1.5rem, 3vw, 3rem);
   color: #edeaf4;
-  background: linear-gradient(125deg, #17141f 0%, #27203a 100%);
+  background: linear-gradient(125deg, var(--lab-dark) 0%, var(--lab-graphite) 100%);
   padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem);
 }
 
@@ -64,7 +35,7 @@
 }
 
 .digital-lab-home .lab-hero h1 .lab-accent {
-  color: #c5a5ff;
+  color: var(--lab-lavender);
 }
 
 .digital-lab-home .lab-hero__description {
@@ -100,7 +71,7 @@
 
 .digital-lab-home .lab-button--primary {
   color: #fff !important;
-  background: #7c3aed;
+  background: var(--lab-purple);
 }
 
 .digital-lab-home .lab-button--primary:hover {
@@ -157,7 +128,7 @@
 
 .digital-lab-home .lab-section-heading p {
   margin: 0;
-  color: #58606b;
+  color: var(--lab-muted);
   text-align: left;
 }
 
@@ -166,7 +137,7 @@
   align-items: center;
   min-height: 44px;
   gap: 0.35rem;
-  color: #6427c4;
+  color: var(--lab-purple-ink);
   font: 800 0.85rem/1.35 'Source Sans Pro', Helvetica, sans-serif;
   border-bottom: 0;
   text-decoration: none;
@@ -189,8 +160,8 @@
   align-items: flex-start;
   min-width: 0;
   padding: 1.35rem;
-  background: #faf9fc;
-  border: 1px solid #e5e0eb;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-line);
   border-radius: 0.5rem;
 }
 
@@ -202,7 +173,7 @@
   margin-bottom: 0.95rem;
   background: #eee6fd;
   border-radius: 0.4rem;
-  color: #6427c4;
+  color: var(--lab-purple-ink);
 }
 
 .digital-lab-home .lab-project-card h3 {
@@ -252,7 +223,7 @@
   grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
   align-items: center;
   gap: 1.6rem 2rem;
-  background: #f5f2fa;
+  background: var(--lab-tint);
   padding: clamp(1.8rem, 4vw, 3.5rem);
 }
 
@@ -270,7 +241,7 @@
 
 .digital-lab-home .lab-person .lab-person__role {
   font: 700 0.9rem/1.5 'Source Sans Pro', Helvetica, sans-serif;
-  color: #6427c4;
+  color: var(--lab-purple-ink);
 }
 
 .digital-lab-home .lab-button:focus-visible,
@@ -292,20 +263,6 @@
 }
 
 @media screen and (max-width: 736px) {
-  .digital-lab-home #header {
-    width: calc(100% - 2rem);
-    padding: 1.1rem 0;
-  }
-
-  .digital-lab-home #header .logo {
-    font-size: 1.45rem;
-  }
-
-  .digital-lab-home #header .logo img {
-    width: 1.65rem;
-    height: 1.65rem;
-  }
-
   .digital-lab-home #main > .lab-hero,
   .digital-lab-home #main > .lab-projects,
   .digital-lab-home #main > .lab-person {

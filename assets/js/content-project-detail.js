@@ -640,6 +640,11 @@
       if (coverSrc) coverImg.src = coverSrc;
       coverImg.alt = coverAlt;
     }
+    const coverCaption = document.getElementById('project-cover-caption');
+    if (coverCaption) {
+      coverCaption.textContent = meta?.cover?.caption || '';
+      coverCaption.hidden = !coverCaption.textContent;
+    }
 
     // Buttons (optional): meta.links: { live, github }
     const liveHref = meta?.links?.live || '';

@@ -3,7 +3,7 @@
     "title": "RMV Morning Display",
     "date": "2026-01",
     "description": "An info display for departures, a leave-by timer, and a map (Raspberry Pi kiosk).",
-    "image": "assets/images/projects/rmv-morning-display.png",
+    "image": "assets/images/projects/rmv-morning-display-cover.webp",
     "github": "",
     "visibility": "public",
     "tags": [
@@ -14,7 +14,9 @@
       "API"
     ],
     "kind": "project",
-    "pinned": false
+    "pinned": false,
+    "imageAlt": "Illustration of a compact Raspberry Pi departure display",
+    "imageCaption": "Illustration · AI-generated"
   },
   "meta": {
     "title": "RMV Morning Display",
@@ -30,8 +32,9 @@
     ],
     "stack": "Node.js / Web UI / Raspberry Pi",
     "cover": {
-      "src": "../assets/images/projects/rmv-morning-display.png",
-      "alt": "RMV Morning Display"
+      "src": "../assets/images/projects/rmv-morning-display-cover.webp",
+      "alt": "Illustration of a compact Raspberry Pi departure display",
+      "caption": "Illustration · AI-generated"
     },
     "content": "Public project documentation; implementation not published"
   },

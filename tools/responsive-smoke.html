@@ -18,6 +18,7 @@
   <button id="run">Run tests</button>
   <button id="narrow">Run 320px checks</button>
   <button id="home">Run home checks</button>
+  <button id="catalog">Run catalog checks</button>
   <pre id="result" aria-live="polite">Ready.</pre>
   <script>
     const widths = [320, 360, 390, 768, 980, 981, 1024, 1280, 1440, 1920];
@@ -100,11 +101,37 @@
         await waitForThumb();
         geometry();
         const isHome = route === '../index.html';
+        const isCatalog = route === '../projects.html';
+        const catalogCards = () => [...doc.querySelectorAll('.catalog-card')];
+        const searchCatalog = query => {
+          const search = doc.querySelector('#projectSearch');
+          search.value = query;
+          search.dispatchEvent(new win.Event('input', { bubbles: true }));
+        };
         if (isHome) {
           await until(() => doc.querySelectorAll('.lab-project-card').length === 3);
           assert(doc.querySelector('#lab-headline-main').textContent === 'Technik verstehen.', 'German home copy missing');
           assert([...doc.querySelectorAll('.lab-project-card__link')].every(link =>
             new URL(link.href).searchParams.get('lang') === 'de'), 'German project links missing locale');
+          geometry();
+        }
+        if (isCatalog) {
+          await until(() => catalogCards().length === 3);
+          assert(catalogCards()[0].dataset.projectSlug === '4don-portfolio', 'pinned project not first');
+          assert(doc.querySelectorAll('.catalog-card__caption').length === 2, 'artwork captions missing');
+          const tag = doc.querySelector('#tagFilter');
+          tag.value = 'raspberry pi';
+          tag.dispatchEvent(new win.Event('change', { bubbles: true }));
+          assert(catalogCards().length === 2, 'tag filter failed');
+          searchCatalog('RMV');
+          assert(catalogCards().length === 1 && catalogCards()[0].dataset.projectSlug === 'rmv-morning-display', 'combined search/tag filter failed');
+          assert(new URL(win.location.href).searchParams.get('q') === 'RMV' &&
+            new URL(win.location.href).searchParams.get('tag') === 'raspberry pi', 'filter URL not synced');
+          searchCatalog('not-a-project-xyz');
+          assert(catalogCards().length === 0 && doc.querySelector('.catalog-message'), 'empty state failed');
+          doc.querySelector('#resetFilters').click();
+          assert(catalogCards().length === 3, 'reset filter failed');
+          searchCatalog('RMV');
           geometry();
         }
         button.click();
@@ -116,6 +143,16 @@
           await until(() => doc.querySelector('#lab-headline-main').textContent === 'Understand technology.' &&
             [...doc.querySelectorAll('.lab-project-card__link')].every(link =>
               new URL(link.href).searchParams.get('lang') === 'en'));
+          geometry();
+        }
+        if (isCatalog) {
+          await until(() => catalogCards().length === 1 &&
+            doc.querySelector('.catalog-card__open')?.href.includes('lang=en'));
+          assert(doc.querySelector('#projectSearch')?.value === 'RMV', 'language change lost search');
+          assert(catalogCards()[0].dataset.projectSlug === 'rmv-morning-display', 'language change lost filtered project');
+          assert(doc.querySelector('.catalog-card__caption')?.textContent.includes('AI-generated'), 'caption not translated');
+          doc.querySelector('#resetFilters').click();
+          assert(catalogCards().length === 3, 'English reset failed');
           geometry();
         }
         if (mobile) assert(doc.body.classList.contains('is-navPanel-visible'), 'language switch closed panel');
@@ -130,13 +167,13 @@
         frame.remove();
       }
     }
-    async function runTests(narrowOnly, homeOnly = false) {
+    async function runTests(narrowOnly, homeOnly = false, catalogOnly = false) {
       const buttons = document.querySelectorAll('button');
       buttons.forEach(button => button.disabled = true);
       output.textContent = '';
       let passed = 0, failed = 0;
       // Use all widths for the navigation/detail pages and boundary widths for other templates.
-      for (const route of homeOnly ? routes.slice(0, 1) : routes) {
+      for (const route of homeOnly ? routes.slice(0, 1) : catalogOnly ? routes.slice(1, 2) : routes) {
         const sizes = narrowOnly ? [320] : routes.indexOf(route) < 3 ? widths : [320, 980, 981, 1440];
         for (const width of sizes) {
           try {
@@ -155,6 +192,7 @@
     document.getElementById('run').addEventListener('click', () => runTests(false));
     document.getElementById('narrow').addEventListener('click', () => runTests(true));
     document.getElementById('home').addEventListener('click', () => runTests(false, true));
+    document.getElementById('catalog').addEventListener('click', () => runTests(false, false, true));
   </script>
 </body>
 </html>

@@ -18,14 +18,16 @@
       "emptyHint": "Reset the filters or try a different search term.",
       "loadFailTitle": "Projects could not be loaded",
       "loadFailTip": "Please try again later.",
-      "open": "Open",
+      "open": "View project",
       "github": "GitHub",
       "reset": "Reset",
       "searchPlaceholder": "Title, description or tag…",
       "searchLabel": "Search",
       "tagLabel": "Tag",
       "jsDisabledTitle": "JavaScript is disabled",
-      "jsDisabledHint": "Enable JavaScript to view the project catalog."
+      "jsDisabledHint": "Enable JavaScript to view the project catalog.",
+      "featured": "Featured project",
+      "loading": "Loading projects …"
     },
     "detail": {
       "tocTitle": "Contents",

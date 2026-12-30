@@ -53,3 +53,10 @@ Before production, review real iOS/Android and desktop Safari/Firefox, scroll an
 - Do not display project screenshots containing identifiable home locations or real infrastructure details on the home page. Existing public project imagery should be reviewed separately before the next release.
 - Lab, Tools and Journal navigation will be introduced only when real content exists. No empty routes or simulated features.
 - The smoke-test page now includes a focused home-page matrix, including DE/EN headline and project-link checks.
+
+## Digital Lab catalog — design iteration 2
+- Record the owner-approved A+B+C visual direction in `docs/design-system.md`.
+- Introduce the opt-in shared design tokens and compact brand shell for home and catalog; leave other page layouts unchanged.
+- Create a light, editorial catalog with a dark featured project, responsive images, clear search and tag filters, localized dates, explicit locale links and empty-state feedback.
+- Use new privacy-safe AI-generated concept covers for RMV and Pi-hole, with visible captions on the cards and detail pages. Preserve the active legacy image URLs with safe replacement imagery.
+- Verify filter state, shareable URLs, language changes and responsive behavior before further development.

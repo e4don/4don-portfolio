@@ -18,14 +18,16 @@
       "emptyHint": "Setze die Filter zurück oder verwende einen anderen Suchbegriff.",
       "loadFailTitle": "Projekte konnten nicht geladen werden",
       "loadFailTip": "Bitte versuche es später erneut.",
-      "open": "Öffnen",
+      "open": "Projekt ansehen",
       "github": "GitHub",
       "reset": "Zurücksetzen",
       "searchPlaceholder": "Titel, Beschreibung oder Tag…",
       "searchLabel": "Suche",
       "tagLabel": "Tag",
       "jsDisabledTitle": "JavaScript ist deaktiviert",
-      "jsDisabledHint": "Aktiviere JavaScript, um die Projektübersicht zu nutzen."
+      "jsDisabledHint": "Aktiviere JavaScript, um die Projektübersicht zu nutzen.",
+      "featured": "Ausgewähltes Projekt",
+      "loading": "Projekte werden geladen …"
     },
     "detail": {
       "tocTitle": "Inhalt",

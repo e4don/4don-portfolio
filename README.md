@@ -18,6 +18,7 @@ Live: https://www.4don.com
 - Draft an English translation with matching chapter IDs for the 4DON story.
 - Stabilize bilingual responsive navigation, the project TOC and narrow-screen layout; add locale and browser smoke checks.
 - Introduce the Digital Lab home design with selected public projects drawn from the catalog, a localized hero, and a personal introduction.
+- Document the owner-approved hybrid visual direction in [Design system](docs/design-system.md); share design tokens and modernize the project catalog with privacy-safe illustrative covers.
 - See [Digital Lab roadmap](docs/digital-lab-roadmap.md) for the staging and release plan.
 
 

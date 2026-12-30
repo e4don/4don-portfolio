@@ -40,6 +40,7 @@
 
 /* Cover image box */
 .project-cover {
+  margin: 0;
   border-radius: 1rem;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -434,4 +435,13 @@
   margin: 0;
   max-height: none;
   overflow: visible;
+}
+
+/* Clearly distinguish conceptual cover artwork from original project screenshots. */
+.project-cover__caption {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #58606b;
+  background: #f5f2fa;
 }

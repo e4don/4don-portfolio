@@ -231,87 +231,77 @@
     return tagOk && qOk;
   }
 
+  // Render the public catalog in the v2 editorial card layout.
   function render(projects) {
     if (!Array.isArray(projects) || projects.length === 0) {
-      // v1.9 i18n keys: projects.list.emptyTitle / emptyHint
       const emptyTitle = esc(tt('projects.list.emptyTitle', 'No projects found'));
-      const emptyHint = esc(tt('projects.list.emptyHint', 'Reset filters or check projects.json.'));
-
-      grid.innerHTML = `
-        <article>
-          <header><h2>${emptyTitle}</h2></header>
-          <p>${emptyHint}</p>
-        </article>`;
+      const emptyHint = esc(tt('projects.list.emptyHint', 'Reset the filters or try another search.'));
+      grid.innerHTML = `<article class="catalog-message"><h2>${emptyTitle}</h2><p>${emptyHint}</p></article>`;
       return;
     }
 
-    // v1.9 i18n keys: projects.list.open / github
-    const openLabel = esc(tt('projects.list.open', 'Open'));
+    const lang = window.i18n?.getLang?.() || 'en';
+    const openLabel = esc(tt('projects.list.open', 'View project'));
     const githubLabel = esc(tt('projects.list.github', 'GitHub'));
+    const featuredLabel = esc(tt('projects.list.featured', 'Featured project'));
 
-    grid.innerHTML = projects
-      .map((p) => {
-        const title = esc(p.title);
-        const date = esc(p.date || '');
-        const desc = esc(p.description || '');
+    grid.innerHTML = projects.map((project) => {
+      const title = esc(project.title);
+      const desc = esc(project.description || '');
+      const date = String(project.date || '');
+      const dateValue = parseDate(date);
+      const dateLabel = dateValue
+        ? new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(dateValue)
+        : date;
+      const tags = normTags(project.tags).map(esc);
+      const pinned = !!project.pinned;
+      const slug = String(project.slug || '');
+      const url = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+        ? `projects/project.html?slug=${encodeURIComponent(slug)}&lang=${encodeURIComponent(lang)}`
+        : '';
 
-        const img = esc(p.image || FALLBACK_IMG);
-        const url = esc(p.url || '');
-        const github = esc(p.github || '');
-        const tags = normTags(p.tags).map(esc);
+      // Restrict media to repository assets and external repository links to GitHub.
+      const rawImg = String(project.image || '');
+      const img = /^assets\/images\/[a-zA-Z0-9_/-]+\.(png|jpe?g|webp)$/i.test(rawImg) ? rawImg : FALLBACK_IMG;
+      const alt = esc(project.imageAlt || project.title);
+      const caption = project.imageCaption
+        ? `<figcaption class="catalog-card__caption">${esc(project.imageCaption)}</figcaption>`
+        : '';
+      let github = '';
+      try {
+        const candidate = new URL(project.github);
+        if (candidate.protocol === 'https:' && candidate.hostname === 'github.com' &&
+            !candidate.username && !candidate.password) github = esc(candidate.href);
+      } catch (_) { /* Optional repository link. */ }
 
-        // Action buttons
-        const actions = [];
+      const imgTag = `<img src="${esc(img)}" alt="${alt}" width="1200" height="675"
+        ${pinned ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"
+        onerror="this.onerror=null;this.src='${esc(FALLBACK_IMG)}';" />`;
+      const imageHtml = url
+        ? `<a href="${esc(url)}" class="catalog-card__media" data-project-link="1" aria-label="${openLabel}: ${title}">${imgTag}</a>`
+        : `<div class="catalog-card__media">${imgTag}</div>`;
+      const tagList = tags.length
+        ? `<ul class="catalog-card__tags">${tags.map(tag => `<li>${tag}</li>`).join('')}</ul>`
+        : '';
 
-        if (url) {
-          actions.push(
-            `<li><a href="${url}" class="button" data-project-link="1">${openLabel}</a></li>`
-          );
-        }
-
-        if (github) {
-          actions.push(
-            `<li><a href="${github}" class="button" target="_blank" rel="noopener">${githubLabel}</a></li>`
-          );
-        }
-
-        const actionsHtml =
-          actions.length > 0 ? `<ul class="actions special">${actions.join('')}</ul>` : '';
-
-        // 404-safe image fallback
-        const imgTag = `<img src="${img}" alt="${title}"
-          onerror="this.onerror=null;this.src='${esc(FALLBACK_IMG)}';" />`;
-
-        const imageHtml = url
-          ? `<a href="${url}" class="image fit" data-project-link="1">${imgTag}</a>`
-          : `<span class="image fit">${imgTag}</span>`;
-
-        const badges =
-          tags.length > 0
-            ? `<div class="project-badges">
-                ${tags.map((t) => `<span class="project-badge">${t}</span>`).join('')}
-              </div>`
-            : '';
-
-        return `
-          <article>
-            <header>
-              ${date ? `<span class="date">${date}</span>` : ''}
-              ${
-                url
-                  ? `<h2><a href="${url}" data-project-link="1">${title}</a></h2>`
-                  : `<h2>${title}</h2>`
-              }
-            </header>
-
-            ${imageHtml}
+      return `
+        <article class="catalog-card${pinned ? ' catalog-card--featured' : ''}" data-project-slug="${esc(slug)}">
+          <figure class="catalog-card__figure">${imageHtml}${caption}</figure>
+          <div class="catalog-card__body">
+            <div class="catalog-card__meta">
+              ${pinned ? `<span class="catalog-card__featured-label">${featuredLabel}</span>` : ''}
+              ${date ? `<time datetime="${esc(date)}">${esc(dateLabel)}</time>` : ''}
+            </div>
+            <h2>${url ? `<a href="${esc(url)}" data-project-link="1">${title}</a>` : title}</h2>
             <p>${desc}</p>
-            ${badges}
-            ${actionsHtml}
-          </article>
-        `;
-      })
-      .join('');
+            ${tagList}
+            <div class="catalog-card__actions">
+              ${url ? `<a href="${esc(url)}" class="catalog-card__link catalog-card__open" data-project-link="1" aria-label="${openLabel}: ${title}">${openLabel} <span aria-hidden="true">→</span></a>` : ''}
+              ${github ? `<a href="${github}" class="catalog-card__link" target="_blank" rel="noopener noreferrer">${githubLabel} <span aria-hidden="true">↗</span></a>` : ''}
+            </div>
+          </div>
+        </article>`;
+    }).join('');
 
     window.i18n?.apply?.(grid);
   }
@@ -392,10 +382,8 @@
   }
 
   let listRequest = 0;
-  async function loadProjects({ reason = 'init' } = {}) {
+  async function loadProjects() {
     const request = ++listRequest;
-    const prevQ = searchEl ? String(searchEl.value || '') : '';
-    const prevTag = tagEl ? String(tagEl.value || '__all__') : '__all__';
 
     try {
       const url = getProjectsDataUrl();
@@ -404,7 +392,7 @@
 
       const data = await res.json();
       if (request !== listRequest) return;
-      const projects = Array.isArray(data) ? data : data.projects;
+      const projects = (Array.isArray(data) ? data : data?.projects || []).filter(project => project.visibility === 'public');
 
       if (!Array.isArray(projects) || projects.length === 0) {
         allProjects = [];
@@ -416,7 +404,7 @@
         );
 
         grid.innerHTML = `
-          <article>
+          <article class="catalog-message">
             <header><h2>${emptyTitle}</h2></header>
             <p>${emptyHint}</p>
           </article>`;
@@ -442,20 +430,13 @@
       // 2) Then restore session state (SPA-like back), but only if armed
       try {
         const armed = sessionStorage.getItem(KEY_ARMED) === '1';
-        if (armed) restoreUIState();
+        // Explicit URL filters always take priority over a previously armed session.
+        const params = new URLSearchParams(location.search);
+        if (armed && !params.has('q') && !params.has('tag')) restoreUIState();
       } catch (_) {
         /* ignore */
       }
 
-      // On language change: keep current UI (search + tag) if possible.
-      if (reason === 'langChange') {
-        if (searchEl) searchEl.value = prevQ;
-
-        if (tagEl) {
-          const hasOption = Array.from(tagEl.options).some((o) => o.value === prevTag);
-          tagEl.value = hasOption ? prevTag : '__all__';
-        }
-      }
 
       applyAndRender(allProjects);
       bindUIEventsOnce();
@@ -474,7 +455,7 @@
       );
 
       grid.innerHTML = `
-        <article>
+        <article class="catalog-message">
           <header><h2>${failTitle}</h2></header>
           <p>
             Error: <code>${esc(err.message)}</code><br />
@@ -486,10 +467,10 @@
   }
 
   // Initial load
-  loadProjects({ reason: 'init' });
+  loadProjects();
 
   // Reload cards data on language change
   window.i18n?.onChange?.(() => {
-    loadProjects({ reason: 'langChange' });
+    loadProjects();
   });
 })();

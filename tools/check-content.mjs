@@ -36,6 +36,14 @@ for (const lang of langs) {
       for (const key of ['title', 'date', 'description', 'image']) {
         assert.equal(card[key], data.card[key].trim(), `Stale ${key}: ${lang}/${slug}`);
       }
+      for (const key of ['imageAlt', 'imageCaption']) {
+        assert.equal(card[key], data.card[key]?.trim(), `Stale ${key}: ${lang}/${slug}`);
+      }
+      await fs.access(card.image);
+      if (card.imageCaption) {
+        assert.equal(data.meta.cover.caption, card.imageCaption, `Cover caption differs: ${lang}/${slug}`);
+        assert.equal(data.meta.cover.src, '../' + card.image, `Cover image differs: ${lang}/${slug}`);
+      }
     }
     const ids = [];
     const structure = data.sections.map((section) => {
