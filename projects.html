@@ -4,7 +4,7 @@
   html5up.net | @ajlkn
   Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="de">
   <head>
     <title>4DON.com - Projekte</title>
     <link rel="canonical" href="https://www.4don.com/projects.html" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="4don — Projekte" />
     <meta
       property="og:description"
-      content="Projekte von 4don — automatisch aus projects.cards.json generiert."
+      content="Projekte rund um Automatisierung, Software und Technik."
     />
     <meta property="og:url" content="https://www.4don.com/projects.html" />
     <meta property="og:image" content="https://www.4don.com/assets/images/og/og-1200x630.jpg" />
@@ -25,12 +25,12 @@
     <meta name="twitter:title" content="4don — Projekte" />
     <meta
       name="twitter:description"
-      content="Projekte von 4don — automatisch aus projects.cards.json generiert."
+      content="Projekte rund um Automatisierung, Software und Technik."
     />
     <meta name="twitter:image" content="https://www.4don.com/assets/images/og/og-1200x630.jpg" />
 
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- Apple / Mobile -->
     <meta name="mobile-web-app-capable" content="yes" />
@@ -42,7 +42,7 @@
     <!-- SEO Basic -->
     <meta name="author" content="4don" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="Projekte von 4don." />
+    <meta name="description" content="Projekte rund um Automatisierung, Software und Technik." />
 
     <!-- Favicons -->
     <link rel="icon" href="assets/favicons/favicon.ico" sizes="any" />
@@ -54,26 +54,31 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/design-system.css" />
+    <link rel="stylesheet" href="assets/css/project-catalog.css" />
     <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
   </head>
 
-  <body class="is-preload has-sticky-nav">
+  <body class="is-preload has-sticky-nav design-v2 digital-lab-catalog">
     <!-- Wrapper -->
     <div id="wrapper" class="fade-in">
       <!-- Header -->
       <header id="header">
-        <a href="index.html" class="logo">4don</a>
+        <a href="index.html" class="logo">
+          <img src="assets/img/4don-mark.svg" width="32" height="32" alt="" />
+          <span>4DON</span>
+        </a>
       </header>
 
       <!-- Nav -->
       <nav id="nav">
         <ul class="links">
-          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
-          <li class="active"><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
-          <li><a href="about.html" data-i18n="nav.about">About</a></li>
-          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
-          <li><a href="legal/impressum.html" data-i18n="nav.imprint">Imprint</a></li>
-          <li><a href="legal/datenschutz.html" data-i18n="nav.privacy">Privacy</a></li>
+          <li><a href="index.html" data-i18n="nav.home">Startseite</a></li>
+          <li class="active"><a href="projects.html" data-i18n="nav.projects">Projekte</a></li>
+          <li><a href="about.html" data-i18n="nav.about">Über mich</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Kontakt</a></li>
+          <li><a href="legal/impressum.html" data-i18n="nav.imprint">Impressum</a></li>
+          <li><a href="legal/datenschutz.html" data-i18n="nav.privacy">Datenschutz</a></li>
         </ul>
 
         <!-- Social Icons + Language Toggle -->
@@ -118,88 +123,50 @@
         </ul>
       </nav>
 
-      <!-- Main -->
-      <div id="main">
-        <section class="post">
-          <!-- Page header content is optionally populated by content-projects.js -->
-          <header class="major">
+      <!-- Public catalog: localized header, filters and generated cards. -->
+      <main id="main">
+        <section class="catalog" aria-labelledby="projects-page-title">
+          <header class="catalog-heading">
             <h1 id="projects-page-title">Projekte</h1>
-
-            <p>
-              <span id="projects-page-intro">
-                <!-- NOTE: projects.cards.json (v1.9) -->
-                Die Karten unten werden automatisch aus <code>projects.cards.json</code> generiert.
-              </span>
-              <br />
-              <span id="projects-page-note" style="opacity: 0.85">
-                Hinweis: Einige Projekte sind aktuell privat – Links/Repos folgen, sobald sie public sind.
-              </span>
-            </p>
+            <p id="projects-page-intro">Projekte rund um Automatisierung, Software und Technik – von der Idee bis zur Umsetzung.</p>
+            <p id="projects-page-note">Die Dokumentation ist öffentlich; einige Implementierungen und Repositories bleiben privat.</p>
           </header>
 
-          <!-- Projects Controls (Search / Tag / Reset) -->
-          <div class="projects-controls">
+          <div class="projects-controls" role="search">
             <div class="projects-controls__row">
-              <!-- Search -->
               <div class="projects-controls__field">
-                <label
-                  for="projectSearch"
-                  class="projects-controls__label"
-                  data-i18n="projects.list.searchLabel"
-                >
-                  Search
-                </label>
-
-                <input
-                  type="text"
-                  id="projectSearch"
-                  data-i18n="projects.list.searchPlaceholder"
-                  data-i18n-attr="placeholder"
-                  placeholder="Search projects…"
-                  autocomplete="off"
-                />
+                <label for="projectSearch" class="projects-controls__label" data-i18n="projects.list.searchLabel">Suche</label>
+                <div class="catalog-search">
+                  <span class="icon solid fa-search" aria-hidden="true"></span>
+                  <input type="text" id="projectSearch"
+                    data-i18n="projects.list.searchPlaceholder" data-i18n-attr="placeholder"
+                    placeholder="Titel, Beschreibung oder Tag…" autocomplete="off" />
+                </div>
               </div>
 
-              <!-- Tag Filter -->
               <div class="projects-controls__field">
-                <label for="tagFilter" class="projects-controls__label" data-i18n="projects.list.tagLabel">
-                  Tag
-                </label>
-
+                <label for="tagFilter" class="projects-controls__label" data-i18n="projects.list.tagLabel">Tag</label>
                 <select id="tagFilter">
-                  <!-- Initial option is replaced by projects.js (i18n-aware) -->
-                  <option value="__all__">All tags</option>
+                  <option value="__all__">Alle Tags</option>
                 </select>
               </div>
 
-              <!-- Reset -->
               <div class="projects-controls__field projects-controls__field--btn">
-                <button class="button" id="resetFilters" type="button" data-i18n="projects.list.reset">
-                  Reset
-                </button>
+                <button class="button" id="resetFilters" type="button" data-i18n="projects.list.reset">Zurücksetzen</button>
               </div>
             </div>
-
-            <!-- Meta count like "3 of 10 projects" (set by projects.js) -->
-            <p class="projects-controls__meta" id="projectsMeta" aria-live="polite"></p>
           </div>
 
-          <!-- JS will render the project cards here -->
-          <section class="posts" id="projectsGrid">
-            <!-- Fallback if JS is disabled -->
-            <article>
-              <header>
-                <h2 data-i18n="projects.list.jsDisabledTitle">
-                  JavaScript ist deaktiviert
-                </h2>
-              </header>
-              <p data-i18n="projects.list.jsDisabledHint">
-                Bitte aktiviere JavaScript oder öffne die Seite über einen lokalen Server (z.B. VS Code Live Server).
-              </p>
-            </article>
-          </section>
+          <p class="projects-controls__meta" id="projectsMeta" aria-live="polite"></p>
+
+          <div id="projectsGrid" class="catalog-grid">
+            <p class="catalog-message" id="projectsLoading" data-i18n="projects.list.loading">Projekte werden geladen …</p>
+            <noscript>
+              <p data-i18n="projects.list.jsDisabledHint">Aktiviere JavaScript, um die Projektübersicht zu nutzen.</p>
+            </noscript>
+          </div>
         </section>
-      </div>
+      </main>
 
       <!-- Footer -->
       <footer id="footer" class="footer-4don">
@@ -244,7 +211,7 @@
       <!-- Copyright -->
       <div id="copyright">
         <ul>
-          <li data-i18n="copyright.rights">© 4don — All rights reserved.</li>
+          <li data-i18n="copyright.rights">© 4don — Alle Rechte vorbehalten.</li>
           <li><a href="legal/impressum.html" data-i18n="copyright.imprint">Impressum</a></li>
           <li><a href="legal/datenschutz.html" data-i18n="copyright.privacy">Datenschutz</a></li>
           <li class="credit">

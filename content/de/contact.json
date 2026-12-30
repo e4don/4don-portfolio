@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Kontakt",
-    "description": "Kontakt zu 4don: Mail, GitHub und Nachricht senden."
+    "description": "Kontakt zu 4don per E-Mail, GitHub oder Kontaktformular."
   },
   "header": {
     "title": "Kontakt",
@@ -23,6 +23,6 @@
     "messagePlaceholder": "Worum geht’s?",
     "submit": "Senden",
     "success": "Danke! Deine Nachricht wurde gesendet.",
-    "error": "Uups — das hat nicht geklappt. Bitte versuche es später erneut oder nutze E-Mail."
+    "error": "Das hat leider nicht geklappt. Bitte versuche es später erneut oder sende mir eine E-Mail."
   }
 }

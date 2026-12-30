@@ -1,0 +1,78 @@
+/* 4DON Design System — first shared primitives.
+   Opt in with body.design-v2. Legacy templates retain their current layout. */
+
+.design-v2 {
+  --lab-purple: #7c3aed;
+  --lab-purple-ink: #6427c4;
+  --lab-lavender: #c5a5ff;
+  --lab-dark: #17141f;
+  --lab-graphite: #27203a;
+  --lab-ink: #212931;
+  --lab-muted: #58606b;
+  --lab-paper: #ffffff;
+  --lab-surface: #faf9fc;
+  --lab-line: #e5e0eb;
+  --lab-tint: #f5f2fa;
+  --lab-radius: 0.5rem;
+  --lab-gutter: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* Shared compact brand shell. Massively still owns nav movement and breakpoints. */
+.design-v2 #header {
+  width: calc(100% - 4rem);
+  max-width: 72rem;
+  height: auto;
+  padding: 1.65rem 0;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.design-v2 #header .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0;
+  border: 0 !important;
+  font-size: 1.85rem;
+  letter-spacing: 0.13em;
+}
+
+.design-v2 #header .logo img {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+}
+
+.design-v2 #nav {
+  margin: 0 auto;
+}
+
+/* Shared focus treatment; never suppress keyboard focus. */
+.design-v2 #header .logo:focus-visible,
+.design-v2 #main a:focus-visible,
+.design-v2 #main button:focus-visible,
+.design-v2 #main input:focus-visible,
+.design-v2 #main select:focus-visible {
+  outline: 2px solid var(--lab-purple);
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 736px) {
+  .design-v2 {
+    --lab-gutter: 1.5rem;
+  }
+
+  .design-v2 #header {
+    width: calc(100% - 2rem);
+    padding: 1.1rem 0;
+  }
+
+  .design-v2 #header .logo {
+    font-size: 1.45rem;
+  }
+
+  .design-v2 #header .logo img {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+}

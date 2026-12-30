@@ -165,9 +165,12 @@
   // ---------------------------------------------------------
   let formWired = false;
 
+  let renderRequest = 0;
   async function update(lang) {
+    const request = ++renderRequest;
     try {
       const data = await loadContent(lang);
+      if (request !== renderRequest) return;
       render(data);
 
       if (!formWired) {
@@ -175,6 +178,7 @@
         formWired = true;
       }
     } catch (e) {
+      if (request !== renderRequest) return;
       console.error('[content-contact] render failed:', e);
     }
   }

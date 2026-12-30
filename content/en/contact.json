@@ -1,14 +1,14 @@
 {
   "meta": {
     "title": "Contact",
-    "description": "Contact 4don: email, GitHub, and send a message."
+    "description": "Get in touch with 4don by email, GitHub or the contact form."
   },
   "header": {
     "title": "Contact",
     "intro": "The fastest way to reach me is via email or GitHub. Alternatively, you can send me a message right here."
   },
   "direct": {
-    "title": "Direct",
+    "title": "Direct contact",
     "mailCta": "Email: info@4don.com",
     "githubCta": "GitHub"
   },

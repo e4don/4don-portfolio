@@ -14,7 +14,7 @@
 
    Key goals:
    - Works with HTML5 UP Massively
-   - Supports mobile nav panel cloning (#navPanel) by re-applying
+   - Supports mobile nav panel (#navPanel) by delegating clicks
    - Toggle works on desktop + mobile (capture phase click handler)
    - URL sync keeps ?lang=... shareable
 
@@ -32,6 +32,9 @@
     dict: {},
     basePath: 'assets/i18n',
     ready: false,
+    requestedLang: null,
+    requestId: 0,
+    toggleBound: false,
     listeners: new Set(),
   };
 
@@ -115,13 +118,15 @@
   // ---------------------------------------------------------
   // Apply translations to a DOM subtree
   // - Translates [data-i18n]
-  // - Updates the language switch UI (ALL instances: desktop + navPanel clone)
+  // - Updates the language switch UI (ALL instances: desktop + navPanel)
   // ---------------------------------------------------------
   function apply(root = document) {
+    if (!state.ready) return;
     const nodes = root.querySelectorAll('[data-i18n]');
     nodes.forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      const val = t(key, '');
+      const val = deepGet(state.dict, key);
+      if (typeof val !== 'string') return;
 
       // Optional attribute translation (placeholder/title/aria-label/...)
       const attr = el.getAttribute('data-i18n-attr');
@@ -137,13 +142,13 @@
       else el.textContent = formatted;
     });
 
-    // Update ALL language toggle instances (desktop nav + mobile navPanel clone)
+    // Update ALL language toggle instances (desktop nav + mobile navPanel)
     document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
       btn.classList.toggle('is-de', state.lang === 'de');
       btn.classList.toggle('is-en', state.lang === 'en');
 
-      // PATCH 2 (perfect): ARIA state for accessibility
-      // (We use aria-pressed as a simple "on/off" indicator. You can also use aria-checked with role="switch".)
+      // A stable accessible name and pressed state identify the English option.
+      btn.setAttribute('aria-label', t('nav.language', 'English language'));
       btn.setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
     });
   }
@@ -169,13 +174,28 @@
   // ---------------------------------------------------------
   async function setLang(lang) {
     if (!SUPPORTED.includes(lang)) lang = 'en';
-    state.lang = lang;
+    const requestId = ++state.requestId;
+    state.requestedLang = lang;
 
+    // A slower, older response must never replace a newer language selection.
+    let dict;
+    try {
+      dict = await loadDict(lang);
+    } catch (error) {
+      if (requestId === state.requestId) {
+        state.requestedLang = state.lang;
+        console.error('[i18n] Could not load translations:', error);
+      }
+      return;
+    }
+    if (requestId !== state.requestId) return;
+
+    state.dict = dict;
+    state.lang = lang;
+    state.ready = true;
+    document.documentElement.lang = lang;
     setStoredLang(lang);
     setUrlLang(lang);
-
-    state.dict = await loadDict(lang);
-    state.ready = true;
 
     // Apply translations to current DOM
     apply(document);
@@ -202,10 +222,12 @@
   // Toggle binding:
   // - Use capture phase so Massively mobile nav panel can't swallow the click
   // - Stop propagation so the panel doesn't close before we toggle
-  // - Re-apply after navPanel open/close (it clones #nav)
+  // - Massively moves the same nav nodes between desktop and mobile
   // ---------------------------------------------------------
   function bindToggle() {
-    // 1) Handle clicks early (capture) to survive the mobile panel click logic
+    if (state.toggleBound) return;
+    state.toggleBound = true;
+    // Handle clicks early (capture) to survive the mobile panel click logic
     document.addEventListener(
       'click',
       (e) => {
@@ -215,23 +237,20 @@
         e.preventDefault();
         e.stopPropagation();
 
-        const next = state.lang === 'de' ? 'en' : 'de';
+        const next = (state.requestedLang || state.lang) === 'de' ? 'en' : 'de';
         setLang(next);
       },
       true
     );
 
-    // 2) Massively creates/clones the mobile nav panel dynamically.
-    // Re-apply after any click so newly injected clones get correct classes.
-    // This is cheap and prevents "plain button" flashes.
-    document.addEventListener('click', () => {
-      setTimeout(() => apply(document), 0);
-    });
+
   }
 
   // ---------------------------------------------------------
   // Public API
   // ---------------------------------------------------------
+  // Resolve synchronously so initial content requests use the right language.
+  state.lang = resolveLang();
   window.i18n = {
     t,
     apply,

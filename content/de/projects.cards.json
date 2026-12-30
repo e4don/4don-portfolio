@@ -1,6 +1,7 @@
 [
   {
     "slug": "4don-portfolio",
+    "kind": "project",
     "title": "4don Portfolio",
     "date": "2026-02",
     "description": "Meine minimalistische Projektplattform: Single Source of Truth (JSON → UI), i18n (DE/EN), Search & Tag-Filter, dynamische Projektseiten und ein sauberer Go-Live Workflow über Cloudflare Pages.",
@@ -17,6 +18,46 @@
       "Cloudflare Pages",
       "GitHub",
       "Content Model v1.9"
+    ]
+  },
+  {
+    "slug": "rmv-morning-display",
+    "kind": "project",
+    "title": "RMV Morning Display",
+    "date": "2026-01",
+    "description": "Ein Info-Display für Abfahrten, Leave-by Timer und Karte (Raspberry Pi Kiosk).",
+    "image": "assets/images/projects/rmv-morning-display-cover.webp",
+    "imageAlt": "Illustration eines kompakten Abfahrtsdisplays mit Raspberry Pi",
+    "imageCaption": "Illustration · KI-generiert",
+    "url": "projects/project.html?slug=rmv-morning-display",
+    "github": "",
+    "visibility": "public",
+    "pinned": false,
+    "tags": [
+      "Raspberry Pi",
+      "Node.js",
+      "Kiosk",
+      "OpenStreetMap",
+      "API"
+    ]
+  },
+  {
+    "slug": "pi-hole-setup",
+    "kind": "project",
+    "title": "Pi-hole Setup",
+    "date": "2025-12",
+    "description": "Pi-hole Setup, Logging/Backup-Strategien und robuste DNS-Konfiguration (FritzBox, statische IPs, etc.).",
+    "image": "assets/images/projects/pi-hole-cover.webp",
+    "imageAlt": "Illustration eines Einplatinencomputers mit Netzwerkanschluss",
+    "imageCaption": "Illustration · KI-generiert",
+    "url": "projects/project.html?slug=pi-hole-setup",
+    "github": "",
+    "visibility": "public",
+    "pinned": false,
+    "tags": [
+      "Raspberry Pi",
+      "Networking",
+      "DNS"
     ]
   }
 ]

@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "Über mich",
-    "description": "Erik — Automationsingenieur (Germany). Automation, Web, Raspberry Pi & Tools."
+    "description": "Erik – Automationsingenieur aus Deutschland. Automatisierung, Webentwicklung, Raspberry Pi und eigene Tools."
   },
   "hero": {
     "title": "Über mich",
-    "intro": "Hi — ich bin Erik. Ich baue Dinge: Automation, Web, Raspberry Pi, Tools & kleine Experimente, die am Ende einfach funktionieren sollen."
+    "intro": "Hi – ich bin Erik. Ich entwickle Lösungen rund um Automatisierung, Webentwicklung, Raspberry Pi und kleine Experimente, die am Ende einfach funktionieren sollen."
   },
   "profile": {
     "name": "Erik Fordon",
     "role": "Automationsingenieur",
-    "location": "Germany"
+    "location": "Deutschland"
   },
   "sections": {
     "mindset": {
@@ -20,13 +20,13 @@
     "work": {
       "title": "Woran ich arbeite",
       "list": [
-        "Automations- / Engineering-Themen (Industrie, Prozesse, Standards, saubere Umsetzung)",
-        "Web-Projekte (kleine Tools, Dashboards, Portfolio)",
-        "Raspberry Pi / Home-Setups (Kiosk-Displays, Monitoring, Utilities)"
+        "Automatisierung und Engineering (Industrie, Prozesse, Standards und zuverlässige Umsetzung)",
+        "Webprojekte (kleine Tools, Dashboards, Portfolio)",
+        "Raspberry Pi und Heimprojekte (Kiosk-Displays, Monitoring, Hilfsprogramme)"
       ]
     },
     "tech": {
-      "title": "Tech, die ich mag",
+      "title": "Technik, die mich begeistert",
       "text": "Je nach Projekt: Siemens / Industrie-Stack, Web (HTML, CSS, JavaScript), Node.js, APIs, Raspberry Pi — und alles, was robust und wartbar bleibt."
     }
   },

@@ -79,9 +79,12 @@
     setMeta('twitter:title', data?.meta?.title ? `4don — ${data.meta.title}` : '4don');
   }
 
+  let renderRequest = 0;
   async function update(lang) {
+    const request = ++renderRequest;
     try {
       const data = await loadAboutContent(lang);
+      if (request !== renderRequest) return;
       renderAbout(data);
     } catch (e) {
       console.error('[about-content] render failed:', e);

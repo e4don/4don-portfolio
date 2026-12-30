@@ -1,9 +1,10 @@
 [
   {
     "slug": "4don-portfolio",
+    "kind": "project",
     "title": "4don Portfolio",
     "date": "2026-02",
-    "description": "Meine minimalistische Projektplattform: i18n (DE/EN), Search & Tag-Filter, dynamische Projektseiten (JSON → UI) und ein sauberer Go-Live Workflow über Cloudflare Pages.",
+    "description": "My minimalist project platform: single-source content (JSON → UI), DE/EN localization, search and tag filters, dynamic detail pages and a repeatable Cloudflare Pages release workflow.",
     "image": "assets/images/projects/4don-portfolio.png",
     "url": "projects/project.html?slug=4don-portfolio",
     "github": "https://github.com/e4don/4don-portfolio",
@@ -16,7 +17,47 @@
       "Vanilla JS",
       "Cloudflare Pages",
       "GitHub",
-      "SPA Back-Navigation"
+      "Content Model v1.9"
+    ]
+  },
+  {
+    "slug": "rmv-morning-display",
+    "kind": "project",
+    "title": "RMV Morning Display",
+    "date": "2026-01",
+    "description": "An info display for departures, a leave-by timer, and a map (Raspberry Pi kiosk).",
+    "image": "assets/images/projects/rmv-morning-display-cover.webp",
+    "imageAlt": "Illustration of a compact Raspberry Pi departure display",
+    "imageCaption": "Illustration · AI-generated",
+    "url": "projects/project.html?slug=rmv-morning-display",
+    "github": "",
+    "visibility": "public",
+    "pinned": false,
+    "tags": [
+      "Raspberry Pi",
+      "Node.js",
+      "Kiosk",
+      "OpenStreetMap",
+      "API"
+    ]
+  },
+  {
+    "slug": "pi-hole-setup",
+    "kind": "project",
+    "title": "Pi-hole Setup",
+    "date": "2025-12",
+    "description": "Pi-hole setup, logging/backup strategies, and robust DNS configuration (FritzBox, static IPs, etc.).",
+    "image": "assets/images/projects/pi-hole-cover.webp",
+    "imageAlt": "Illustration of a single-board computer connected to a network switch",
+    "imageCaption": "Illustration · AI-generated",
+    "url": "projects/project.html?slug=pi-hole-setup",
+    "github": "",
+    "visibility": "public",
+    "pinned": false,
+    "tags": [
+      "Raspberry Pi",
+      "Networking",
+      "DNS"
     ]
   }
 ]

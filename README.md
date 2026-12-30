@@ -7,6 +7,21 @@ Live: https://www.4don.com
 
 # Version History
 
+## Development preview — v2.0 Digital Lab foundation and home design
+
+**Status:** Work in progress; not released.
+
+- Define AI collaboration and production protection rules in `AGENTS.md`.
+- Restore the existing RMV Morning Display and Pi-hole public documentation in the v1.9 content model (DE/EN); their implementation repositories remain unpublished.
+- Preserve legacy project URLs, refresh sitemap targets, and introduce an optional `card.kind` for future Lab, Tools and Journal views.
+- Add a read-only content consistency check: `node tools/check-content.mjs`.
+- Draft an English translation with matching chapter IDs for the 4DON story.
+- Stabilize bilingual responsive navigation, the project TOC and narrow-screen layout; add locale and browser smoke checks.
+- Introduce the Digital Lab home design with selected public projects drawn from the catalog, a localized hero, and a personal introduction.
+- Document the owner-approved hybrid visual direction in [Design system](docs/design-system.md); share design tokens and modernize the project catalog with privacy-safe illustrative covers.
+- See [Digital Lab roadmap](docs/digital-lab-roadmap.md) for the staging and release plan.
+
+
 ------------------------------------------------------------------------
 
 ## v1.9.1 — TOC Refinement & Scroll Behavior Stabilization

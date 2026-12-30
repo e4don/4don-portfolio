@@ -1,0 +1,108 @@
+{
+  "card": {
+    "title": "RMV Morning Display",
+    "date": "2026-01",
+    "description": "Ein Info-Display für Abfahrten, Leave-by Timer und Karte (Raspberry Pi Kiosk).",
+    "image": "assets/images/projects/rmv-morning-display-cover.webp",
+    "github": "",
+    "visibility": "public",
+    "tags": [
+      "Raspberry Pi",
+      "Node.js",
+      "Kiosk",
+      "OpenStreetMap",
+      "API"
+    ],
+    "kind": "project",
+    "pinned": false,
+    "imageAlt": "Illustration eines kompakten Abfahrtsdisplays mit Raspberry Pi",
+    "imageCaption": "Illustration · KI-generiert"
+  },
+  "meta": {
+    "title": "RMV Morning Display",
+    "subtitle": "Ein Raspberry-Pi-Kiosk-Display für den Alltag",
+    "description": "Ein Info-Display für Abfahrten, Leave-by Timer und Karte (Raspberry Pi Kiosk).",
+    "date": "2026-01",
+    "tags": [
+      "Raspberry Pi",
+      "Node.js",
+      "Kiosk",
+      "OpenStreetMap",
+      "API"
+    ],
+    "stack": "Node.js / Web UI / Raspberry Pi",
+    "cover": {
+      "src": "../assets/images/projects/rmv-morning-display-cover.webp",
+      "alt": "Illustration eines kompakten Abfahrtsdisplays mit Raspberry Pi",
+      "caption": "Illustration · KI-generiert"
+    },
+    "content": "Öffentliche Projektdokumentation; eigener Code nicht veröffentlicht"
+  },
+  "sections": [
+    {
+      "type": "section",
+      "id": "idea",
+      "title": "Idee",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "text",
+          "id": "purpose",
+          "title": "Was das Display leisten soll",
+          "body": [
+            "Das RMV Morning Display ist ein Kiosk-Dashboard für Abfahrten, Leave-by-Informationen und eine Karte. Im Vorbeigehen soll ein Blick genügen, um sich zu orientieren."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "features",
+      "title": "Funktionen",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "list",
+          "id": "display",
+          "title": "Anzeige",
+          "items": [
+            "Abfahrtsliste mit klarer Priorisierung",
+            "Karte zur Orientierung (OpenStreetMap)",
+            "Kiosk- und Vollbildansicht"
+          ]
+        },
+        {
+          "type": "list",
+          "id": "reliability",
+          "title": "Stabilität",
+          "items": [
+            "Wartbarer Dauerbetrieb",
+            "Auf schnelle Orientierung ausgelegte Oberfläche",
+            "Spätere Remote-Konfiguration vorgesehen"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "roadmap",
+      "title": "Ausblick",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "list",
+          "id": "next",
+          "title": "Mögliche Erweiterungen",
+          "items": [
+            "Remote-Einstellungen ohne Display",
+            "Optionale, sichere Admin-Oberfläche",
+            "Weitere Verbesserungen an Uhr, Datum und Header"
+          ]
+        }
+      ]
+    }
+  ]
+}

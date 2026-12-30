@@ -1,0 +1,104 @@
+{
+  "card": {
+    "title": "Pi-hole Setup",
+    "date": "2025-12",
+    "description": "Pi-hole Setup, Logging/Backup-Strategien und robuste DNS-Konfiguration (FritzBox, statische IPs, etc.).",
+    "image": "assets/images/projects/pi-hole-cover.webp",
+    "github": "",
+    "visibility": "public",
+    "tags": [
+      "Raspberry Pi",
+      "Networking",
+      "DNS"
+    ],
+    "kind": "project",
+    "pinned": false,
+    "imageAlt": "Illustration eines Einplatinencomputers mit Netzwerkanschluss",
+    "imageCaption": "Illustration · KI-generiert"
+  },
+  "meta": {
+    "title": "Pi-hole Setup",
+    "subtitle": "Ein nachvollziehbares DNS-Setup für das Heimnetz",
+    "description": "Pi-hole Setup, Logging/Backup-Strategien und robuste DNS-Konfiguration (FritzBox, statische IPs, etc.).",
+    "date": "2025-12",
+    "tags": [
+      "Raspberry Pi",
+      "Networking",
+      "DNS"
+    ],
+    "stack": "Raspberry Pi / Pi-hole / FRITZ!Box",
+    "cover": {
+      "src": "../assets/images/projects/pi-hole-cover.webp",
+      "alt": "Illustration eines Einplatinencomputers mit Netzwerkanschluss",
+      "caption": "Illustration · KI-generiert"
+    },
+    "content": "Öffentliche Projektdokumentation; eigener Code nicht veröffentlicht"
+  },
+  "sections": [
+    {
+      "type": "section",
+      "id": "idea",
+      "title": "Warum Pi-hole?",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "text",
+          "id": "purpose",
+          "title": "Ziel",
+          "body": [
+            "Dieses Projekt beschäftigt sich mit kontrollierbarem DNS im Heimnetz. Ziel ist eine stabile, nachvollziehbare Konfiguration, die sich auch nach längerer Zeit warten lässt."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "features",
+      "title": "Aufbau und Wartung",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "list",
+          "id": "setup",
+          "title": "Core Setup",
+          "items": [
+            "Statische IPs und Router-Integration",
+            "DNS-Konfiguration der FRITZ!Box",
+            "Robustes DNS für den Alltag"
+          ]
+        },
+        {
+          "type": "list",
+          "id": "maintenance",
+          "title": "Wartung",
+          "items": [
+            "Backup- und Restore-Strategie",
+            "Ideen für Logging und Monitoring",
+            "Stabilität im Dauerbetrieb"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "roadmap",
+      "title": "Ausblick",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "list",
+          "id": "next",
+          "title": "Mögliche Erweiterungen",
+          "items": [
+            "Restore-Dokumentation",
+            "Zweiter DNS als mögliche Redundanz",
+            "Minimales Dashboard oder Health Check"
+          ]
+        }
+      ]
+    }
+  ]
+}

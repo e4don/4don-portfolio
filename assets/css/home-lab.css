@@ -1,0 +1,283 @@
+/* 4DON Digital Lab — landing page only.
+   Keep the shared Massively shell, sticky navigation and language toggle intact. */
+
+/* Dark editorial hero — the existing 4DON photography and accent palette. */
+.digital-lab-home #main > .lab-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  color: #edeaf4;
+  background: linear-gradient(125deg, var(--lab-dark) 0%, var(--lab-graphite) 100%);
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.digital-lab-home .lab-eyebrow {
+  margin: 0 0 0.9rem;
+  color: #d3b8ff;
+  font: 800 0.78rem/1.5 'Source Sans Pro', Helvetica, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.digital-lab-home .lab-hero h1 {
+  margin: 0 0 1.1rem;
+  color: #ffffff;
+  font-size: clamp(2.05rem, 3.6vw, 3.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.digital-lab-home .lab-hero h1 span {
+  display: block;
+}
+
+.digital-lab-home .lab-hero h1 .lab-accent {
+  color: var(--lab-lavender);
+}
+
+.digital-lab-home .lab-hero__description {
+  margin: 0 0 1.7rem;
+  color: #e0dbe8;
+  font-size: 1rem;
+  line-height: 1.75;
+  text-align: left;
+}
+
+.digital-lab-home .lab-hero__actions,
+.digital-lab-home .lab-person__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+}
+
+.digital-lab-home .lab-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  font: 800 0.83rem/1.2 'Source Sans Pro', Helvetica, sans-serif;
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.digital-lab-home .lab-button--primary {
+  color: #fff !important;
+  background: var(--lab-purple);
+}
+
+.digital-lab-home .lab-button--primary:hover {
+  background: #6525cb;
+}
+
+.digital-lab-home .lab-button--quiet {
+  color: #fff !important;
+  border-color: #9c91ad;
+}
+
+.digital-lab-home .lab-button--quiet:hover {
+  border-color: #d3b8ff;
+  color: #d3b8ff !important;
+}
+
+.digital-lab-home .lab-hero__visual {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #554363;
+  border-radius: 0.6rem;
+  box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.25);
+}
+
+.digital-lab-home .lab-hero__visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Project cards use the existing localized catalog, not a second content database. */
+.digital-lab-home #main > .lab-projects {
+  padding: clamp(1.8rem, 4vw, 3.5rem);
+  background: #fff;
+}
+
+.digital-lab-home .lab-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.digital-lab-home .lab-section-heading h2,
+.digital-lab-home .lab-person h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  line-height: 1.15;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+.digital-lab-home .lab-section-heading p {
+  margin: 0;
+  color: var(--lab-muted);
+  text-align: left;
+}
+
+.digital-lab-home .lab-text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.35rem;
+  color: var(--lab-purple-ink);
+  font: 800 0.85rem/1.35 'Source Sans Pro', Helvetica, sans-serif;
+  border-bottom: 0;
+  text-decoration: none;
+}
+
+.digital-lab-home .lab-text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.digital-lab-home .lab-project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.digital-lab-home .lab-project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1.35rem;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-line);
+  border-radius: 0.5rem;
+}
+
+.digital-lab-home .lab-project-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  margin-bottom: 0.95rem;
+  background: #eee6fd;
+  border-radius: 0.4rem;
+  color: var(--lab-purple-ink);
+}
+
+.digital-lab-home .lab-project-card h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  text-transform: none;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.digital-lab-home .lab-project-card p {
+  margin: 0 0 1rem;
+  color: #48515d;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.digital-lab-home .lab-project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.digital-lab-home .lab-project-card__tags li {
+  max-width: 100%;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid #e1d8ef;
+  border-radius: 0.25rem;
+  font: 600 0.72rem/1.3 'Source Sans Pro', Helvetica, sans-serif;
+  color: #544369;
+  overflow-wrap: anywhere;
+}
+
+.digital-lab-home .lab-project-card__link {
+  margin-top: 0.45rem;
+}
+
+/* A personal introduction, using the existing public profile portrait. */
+.digital-lab-home #main > .lab-person {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.6rem 2rem;
+  background: var(--lab-tint);
+  padding: clamp(1.8rem, 4vw, 3.5rem);
+}
+
+.digital-lab-home .lab-person img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.digital-lab-home .lab-person p {
+  max-width: 50rem;
+  margin: 0 0 0.7rem;
+  text-align: left;
+}
+
+.digital-lab-home .lab-person .lab-person__role {
+  font: 700 0.9rem/1.5 'Source Sans Pro', Helvetica, sans-serif;
+  color: var(--lab-purple-ink);
+}
+
+.digital-lab-home .lab-button:focus-visible,
+.digital-lab-home .lab-text-link:focus-visible,
+.digital-lab-home #header .logo:focus-visible {
+  outline: 2px solid #a477ff;
+  outline-offset: 4px;
+}
+
+/* The existing Massively breakpoint remains the single navigation breakpoint. */
+@media screen and (max-width: 980px) {
+  .digital-lab-home #main > .lab-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .digital-lab-home .lab-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 736px) {
+  .digital-lab-home #main > .lab-hero,
+  .digital-lab-home #main > .lab-projects,
+  .digital-lab-home #main > .lab-person {
+    padding: 1.5rem;
+  }
+
+  .digital-lab-home .lab-project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .digital-lab-home #main > .lab-person {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .digital-lab-home .lab-person img {
+    width: min(8rem, 100%);
+  }
+}

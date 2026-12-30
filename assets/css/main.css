@@ -171,9 +171,10 @@ body {
 }
 
 @media screen and (max-width: 480px) {
+  /* Allow narrow viewports to shrink even when scrollbars consume space. */
   html,
   body {
-    min-width: 320px;
+    min-width: 0;
   }
 }
 
@@ -5253,250 +5254,151 @@ body {
    - Desktop + Mobile (navPanel) consistent
    ========================================================= */
 
-/* Single source of truth for the accent color */
+/* Shared branding and layout tokens. */
 :root {
   --purple-4don: #7c3aed;
-
-    /* NEU: Layout-Konstanten */
-  --nav-height: 4.5rem;           /* Tatsächliche Nav-Höhe */
-  --scroll-offset: 6rem;          /* Scroll-Offset für Anchors */
-  --toc-top-offset: 6.5rem;       /* TOC Sticky Position */
-  --toc-max-height-offset: 7.5rem; /* TOC max-height Berechnung */
+  --nav-height: 4.5rem;
+  --scroll-offset: 6rem;
+  --toc-top-offset: 6.5rem;
+  --toc-max-height-offset: 7.5rem;
 }
 
-/* ---------------------------------------------------------
-   NAV BAR (DESKTOP)
---------------------------------------------------------- */
-
-/* Ensure nav won't clip right-side items (e.g. language switch) */
-#nav {
-  overflow: visible !important;
-}
-
-/* Make icon row predictable */
-#nav ul.icons {
-  display: flex !important;
+/* The same two-column geometry is used in both navigation contexts. */
+:is(#nav, #navPanel) ul.icons {
+  display: flex;
   align-items: center;
   gap: 0.6rem;
   margin: 0;
 }
 
-/* Let the gap control spacing */
-#nav ul.icons li {
-  padding: 0 !important;
+:is(#nav, #navPanel) ul.icons li {
+  padding: 0;
+  flex: 0 0 auto;
 }
 
-/* Ensure buttons render correctly inside Massively's icon list */
-#nav .icons li button {
-  display: inline-flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  width: auto !important;
-  max-width: none !important;
-  margin: 0 !important;
-  font-size: inherit !important;
-  line-height: 1 !important;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-/* Switch wrapper spacing */
-#nav .icons .lang-switch {
+:is(#nav, #navPanel) .icons .lang-switch {
   display: flex;
   align-items: center;
-  margin-left: 0.75rem;
 }
 
-/* Pill button */
-#nav .icons .lang-switch__btn {
+:is(#nav, #navPanel) .icons .lang-switch__btn {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 30px;
-  min-width: 76px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 80px;
+  height: 32px;
   padding: 0;
+  margin: 0;
+  appearance: none;
   background: transparent;
   border: 2px solid rgba(255, 255, 255, 0.85);
   border-radius: 999px;
+  box-shadow: none !important;
   cursor: pointer;
   letter-spacing: 0;
   text-transform: none;
-  box-shadow: none !important; /* remove Massively inset shadow */
-  transform: translateY(-2px); /* visual alignment in nav bar */
-  outline: none !important;
-}
-
-/* CRITICAL: Remove ALL focus styles that create double border */
-#nav .icons .lang-switch__btn:focus,
-#nav .icons .lang-switch__btn:active {
-  outline: none !important;
-  box-shadow: none !important;
-  border: 2px solid rgba(255, 255, 255, 0.85) !important; /* Keep original border */
-}
-
-/* Keyboard-only focus style (only for accessibility) */
-#nav .icons .lang-switch__btn:focus-visible {
-  outline: 2px solid var(--purple-4don) !important;
-  outline-offset: 3px !important;
-  box-shadow: none !important;
-  border: 2px solid rgba(255, 255, 255, 0.85) !important; /* Keep original border */
-}
-
-/* Track (layout only) */
-#nav .icons .lang-switch__track {
-  position: absolute;
-  inset: 4px;
-  border-radius: 999px;
-  background: transparent;
-}
-
-/* Thumb */
-#nav .icons .lang-switch__thumb {
-  position: absolute;
-  top: 50%;
-  left: -3px; /* Geändert von -1px für bessere Ausrichtung */
-  transform: translateY(-50%);
-  width: 34px; /* Geändert von 32px für bessere Abdeckung */
-  height: 24px; /* Geändert von 22px für bessere Abdeckung */
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
-  transition: transform 180ms ease;
-}
-
-/* Move thumb when EN is active */
-#nav .icons .lang-switch__btn.is-en .lang-switch__thumb {
-  transform: translate(36px, -50%); /* Geändert von 34px für bessere Zentrierung */
-}
-
-/* Labels */
-#nav .icons .lang-switch__labels {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: 100%;
-  padding: 0 8px; /* Reduziert von 10px für bessere Zentrierung */
-  font-size: 12px;
-  font-weight: 600;
   line-height: 1;
 }
 
-#nav .icons .lang-switch__label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 30px; /* Geändert von 34px auf 30px für perfekte Zentrierung */
-  user-select: none;
-  color: rgba(255, 255, 255, 0.75);
-  transition: color 180ms ease, opacity 180ms ease;
+:is(#nav, #navPanel) .icons .lang-switch__btn:focus-visible {
+  outline: 2px solid var(--purple-4don);
+  outline-offset: 3px;
 }
 
-/* Active label (purple) */
-#nav .icons .lang-switch__btn.is-de .lang-switch__label--de,
-#nav .icons .lang-switch__btn.is-en .lang-switch__label--en {
-  color: var(--purple-4don);
-  text-shadow: 0 0 10px rgba(124, 58, 237, 0.35);
-}
-
-/* Inactive label */
-#nav .icons .lang-switch__btn.is-de .lang-switch__label--en,
-#nav .icons .lang-switch__btn.is-en .lang-switch__label--de {
-  color: rgba(255, 255, 255, 0.55);
-}
-
-/* Hover */
-#nav .icons .lang-switch__btn:hover {
-  background: rgba(124, 58, 237, 0.25);
+:is(#nav, #navPanel) .icons .lang-switch__btn:hover {
   border-color: var(--purple-4don);
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  #nav .icons .lang-switch__thumb,
-  #nav .icons .lang-switch__label {
-    transition: none !important;
+:is(#nav, #navPanel) .lang-switch__track,
+:is(#nav, #navPanel) .lang-switch__labels {
+  position: absolute;
+  inset: 2px;
+}
+
+:is(#nav, #navPanel) .lang-switch__thumb {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  transition: transform 180ms ease;
+}
+
+/* Translate by the thumb's own width, not by a fixed pixel offset. */
+:is(#nav, #navPanel) .is-en .lang-switch__thumb {
+  transform: translateX(100%);
+}
+
+:is(#nav, #navPanel) .lang-switch__labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+:is(#nav, #navPanel) .lang-switch__label {
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.85);
+  user-select: none;
+}
+
+:is(#nav, #navPanel) .is-de .lang-switch__label--de,
+:is(#nav, #navPanel) .is-en .lang-switch__label--en {
+  color: var(--purple-4don);
+}
+
+/* Desktop: reserve room for the language control at the nav breakpoint. */
+#nav {
+  overflow: visible;
+}
+
+#nav .icons .lang-switch {
+  margin-left: 0.25rem;
+}
+
+@media screen and (min-width: 981px) and (max-width: 1200px) {
+  #nav {
+    padding-right: 1rem;
+  }
+
+  #nav ul.links li a {
+    padding-inline: 1.1rem;
   }
 }
 
-/* ---------------------------------------------------------
-   NAV PANEL (MOBILE)
---------------------------------------------------------- */
-
-#navPanel .icons li.lang-switch {
-  display: flex;
-  align-items: center;
-}
-
-#navPanel .icons li.lang-switch .lang-switch__btn {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  height: 30px !important;
-  min-width: 72px !important;
-  padding: 0 !important;
-  background: transparent !important;
-  border: 2px solid #eeeeee !important;
-  border-radius: 999px !important;
-  box-shadow: none !important;
-  opacity: 1 !important;
-  outline: none !important;
-}
-
-/* Remove double border on focus/active */
-#navPanel .icons li.lang-switch .lang-switch__btn:focus,
-#navPanel .icons li.lang-switch .lang-switch__btn:active {
-  outline: none !important;
-  box-shadow: none !important;
-  border: 2px solid #eeeeee !important;
-}
-
-#navPanel .icons li.lang-switch .lang-switch__btn:hover {
-  border-color: var(--purple-4don) !important;
-}
-
-#navPanel .icons li.lang-switch .lang-switch__btn:focus-visible {
-  outline: 2px solid rgba(124, 58, 237, 0.55) !important;
-  outline-offset: 3px !important;
-  border: 2px solid var(--purple-4don) !important;
-  box-shadow: none !important;
-}
-
-/* Mobile: hide track/thumb (text-only pill) */
-#navPanel .icons li.lang-switch .lang-switch__track,
-#navPanel .icons li.lang-switch .lang-switch__thumb {
-  display: none !important;
-}
-
-#navPanel .icons li.lang-switch .lang-switch__label {
-  color: rgba(0, 0, 0, 0.55) !important;
-  font-weight: 600 !important;
-  height: 30px !important; /* Hinzugefügt für Zentrierung */
-}
-
-#navPanel .icons li.lang-switch .lang-switch__btn.is-de .lang-switch__label--de,
-#navPanel .icons li.lang-switch .lang-switch__btn.is-en .lang-switch__label--en {
-  color: var(--purple-4don) !important;
-  font-weight: 700 !important;
-}
-
-#navPanel .icons li.lang-switch .lang-switch__btn.is-de .lang-switch__label--en,
-#navPanel .icons li.lang-switch .lang-switch__btn.is-en .lang-switch__label--de {
-  color: rgba(0, 0, 0, 0.35) !important;
-}
-
-/* Icons row layout in the panel */
+/* Mobile: preserve the text-only Massively-style pill; increase hit area. */
 #navPanel ul.icons {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.75rem !important;
-  flex-wrap: wrap !important;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-/* Push language switch to the far right */
 #navPanel ul.icons li.lang-switch {
-  margin-left: auto !important;
+  margin-left: auto;
+}
+
+#navPanel .icons .lang-switch__btn {
+  height: 44px;
+  border-color: #b6b9bf;
+}
+
+#navPanel .lang-switch__track {
+  display: none;
+}
+
+#navPanel .lang-switch__label {
+  color: #59606a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#nav, #navPanel) .lang-switch__thumb {
+    transition: none;
+  }
 }
 
 /* =========================================================
@@ -5525,4 +5427,11 @@ body {
 .form-status.is-error {
   border: 1px solid rgba(255, 80, 80, 0.35);
   background: rgba(255, 80, 80, 0.08);
+}
+
+/* Legal pages: allow long compound headings and links to wrap on narrow screens. */
+#legal-title,
+#legal-sections {
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }

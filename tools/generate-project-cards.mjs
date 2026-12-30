@@ -11,6 +11,7 @@
 // - Ignore files starting with "_" (examples / drafts)
 // - Ignore visibility: "private" (do not list in cards)
 // - pinned: true sorts above everything else
+// - kind defaults to project; supported: project, experiment, tool, article
 // - Adds computed fields:
 //     url: "projects/project.html?slug=<slug>"
 //     slug: "<slug>"
@@ -83,6 +84,14 @@ function buildCard(slug, projectJson, warnings) {
   // visibility: public|private (private => skip listing)
   const visibility = cleanString(card.visibility || 'public').toLowerCase();
 
+  if (!['public', 'private'].includes(visibility)) throw new Error('Invalid card.visibility');
+
+  // Content kind is optional for existing v1.9 entries.
+  const kind = cleanString(card.kind ?? 'project');
+  if (!['project', 'experiment', 'tool', 'article'].includes(kind)) {
+    throw new Error(`Invalid card.kind: ${kind}`);
+  }
+
   // pinned: boolean
   const pinned = !!card.pinned;
 
@@ -105,10 +114,13 @@ function buildCard(slug, projectJson, warnings) {
 
   return {
     slug,
+    kind,
     title,
     date,
     description,
     image,
+    ...(card.imageAlt ? { imageAlt: cleanString(card.imageAlt) } : {}),
+    ...(card.imageCaption ? { imageCaption: cleanString(card.imageCaption) } : {}),
     url: `projects/project.html?slug=${encodeURIComponent(slug)}`,
     github: github || '',
     visibility,

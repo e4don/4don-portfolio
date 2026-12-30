@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Projects",
-    "description": "Overview of my projects around automation, web, and maker topics."
+    "description": "Explore my projects in automation, web development and technology."
   },
   "header": {
     "title": "Projects",
-    "introHtml": "The cards below are generated automatically from <code>projects.cards.json</code>.",
-    "note": "Note: Some projects are currently private — links/repos will be added once they are public."
+    "introHtml": "From idea to implementation: automation, software and technology from my personal digital lab.",
+    "note": "Documentation is public; some implementations and repositories remain private."
   }
 }

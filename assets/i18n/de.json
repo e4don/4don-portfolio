@@ -1,68 +1,71 @@
 {
   "nav": {
-    "home": "Home",
+    "home": "Startseite",
     "projects": "Projekte",
     "about": "Über mich",
     "contact": "Kontakt",
     "imprint": "Impressum",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "menu": "Menü",
+    "close": "Menü schließen",
+    "language": "Englische Sprache"
   },
   "projects": {
     "list": {
       "allTags": "Alle Tags",
       "metaCount": "{shown} von {total} Projekten",
       "emptyTitle": "Keine Projekte gefunden",
-      "emptyHint": "Bitte Filter zurücksetzen oder projects.cards.json prüfen.",
+      "emptyHint": "Setze die Filter zurück oder verwende einen anderen Suchbegriff.",
       "loadFailTitle": "Projekte konnten nicht geladen werden",
-      "loadFailTip": "Tipp: Öffne die Seite über einen lokalen Server (z.B. VS Code \"Live Server\").",
-      "open": "Öffnen",
+      "loadFailTip": "Bitte versuche es später erneut.",
+      "open": "Projekt ansehen",
       "github": "GitHub",
       "reset": "Zurücksetzen",
       "searchPlaceholder": "Titel, Beschreibung oder Tag…",
       "searchLabel": "Suche",
       "tagLabel": "Tag",
       "jsDisabledTitle": "JavaScript ist deaktiviert",
-      "jsDisabledHint": "Bitte aktiviere JavaScript oder öffne die Seite über einen lokalen Server (z.B. VS Code \"Live Server\")."
+      "jsDisabledHint": "Aktiviere JavaScript, um die Projektübersicht zu nutzen.",
+      "featured": "Ausgewähltes Projekt",
+      "loading": "Projekte werden geladen …"
     },
     "detail": {
       "tocTitle": "Inhalt",
       "kicker": "Projekt",
       "back": "Zurück",
-      "backToProjects": "Zurück zu Projekte",
+      "backToProjects": "Zurück zur Projektübersicht",
       "contact": "Kontakt",
-      "miniNote": "Hinweis: Einige Projekte/Repos sind bewusst privat. Links werden sichtbar, sobald sie public sind.",
+      "miniNote": "Einige Projekte und Repositories bleiben bewusst privat. Links werden angezeigt, sofern sie öffentlich verfügbar sind.",
       "live": "Live ansehen",
       "github": "GitHub",
-
       "missingSections": "Ungültige v1.9 Projektdatei: sections[] fehlt.",
       "loadFailed": "Projektinhalt konnte nicht geladen werden.",
-
       "status": {
         "active": "Aktiv",
         "wip": "In Arbeit",
         "archived": "Archiviert"
       },
-
       "noSections": "Keine Abschnitte gefunden.",
       "noChapters": "Keine Kapitel vorhanden.",
       "noItems": "Keine Einträge vorhanden.",
       "noSteps": "Keine Schritte definiert.",
       "noChecklistItems": "Keine Aufgaben vorhanden.",
       "unsupportedChapterType": "Nicht unterstützter Kapiteltyp:",
-
       "metaLabels": {
         "status": "Status",
         "hosting": "Hosting",
         "stack": "Stack",
-        "content": "Content"
-      }
+        "content": "Inhalt"
+      },
+      "closeToc": "Inhaltsverzeichnis schließen",
+      "invalidSlug": "Ungültige oder fehlende Projektkennung."
     }
   },
   "footer": {
     "contact": "Kontakt",
     "links": "Links",
     "legal": "Rechtliches",
-    "home": "Home",
+    "home": "Startseite",
     "imprint": "Impressum",
     "privacy": "Datenschutz"
   },
