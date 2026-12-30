@@ -61,6 +61,22 @@
           assert(doc.body.classList.contains('is-navPanel-visible'), 'mobile panel did not open');
         }
         const button = doc.querySelector(selector + ' .lang-switch__btn');
+        // Wait for the CSS transition to settle; a fixed sleep can sample
+        // an intermediate frame on a busy or backgrounded browser.
+        function thumbOffset() {
+          const thumb = button.querySelector('.lang-switch__thumb').getBoundingClientRect();
+          const active = button.querySelector(button.classList.contains('is-en')
+            ? '.lang-switch__label--en' : '.lang-switch__label--de').getBoundingClientRect();
+          return Math.abs((thumb.left + thumb.width / 2) - (active.left + active.width / 2));
+        }
+        async function waitForThumb() {
+          if (mobile) return;
+          try {
+            await until(() => thumbOffset() <= 2, 2000);
+          } catch {
+            throw new Error('thumb not centered after transition: ' + thumbOffset().toFixed(2) + 'px');
+          }
+        }
         function geometry() {
           const rect = button.getBoundingClientRect();
           const de = button.querySelector('.lang-switch__label--de').getBoundingClientRect();
@@ -81,6 +97,7 @@
           assert(scrollWidth <= clientWidth + 2,
             'horizontal page overflow: ' + scrollWidth + '/' + clientWidth + 'px (' + overflow.join(', ') + ')');
         }
+        await waitForThumb();
         geometry();
         const isHome = route === '../index.html';
         if (isHome) {
@@ -88,10 +105,11 @@
           assert(doc.querySelector('#lab-headline-main').textContent === 'Technik verstehen.', 'German home copy missing');
           assert([...doc.querySelectorAll('.lab-project-card__link')].every(link =>
             new URL(link.href).searchParams.get('lang') === 'de'), 'German project links missing locale');
+          geometry();
         }
         button.click();
         await until(() => doc.documentElement.lang === 'en' && button.classList.contains('is-en'));
-        await sleep(220);
+        await waitForThumb();
         geometry();
         assert(button.getAttribute('aria-pressed') === 'true', 'incorrect language ARIA state');
         if (isHome) {
