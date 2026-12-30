@@ -5,16 +5,19 @@
     "about": "About",
     "contact": "Contact",
     "imprint": "Imprint",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "menu": "Menu",
+    "close": "Close menu",
+    "language": "English language"
   },
   "projects": {
     "list": {
       "allTags": "All tags",
       "metaCount": "{shown} of {total} projects",
       "emptyTitle": "No projects found",
-      "emptyHint": "Reset filters or check projects.cards.json.",
+      "emptyHint": "Reset the filters or try a different search term.",
       "loadFailTitle": "Projects could not be loaded",
-      "loadFailTip": "Tip: Open the site via a local server (e.g. VS Code \"Live Server\").",
+      "loadFailTip": "Please try again later.",
       "open": "Open",
       "github": "GitHub",
       "reset": "Reset",
@@ -22,40 +25,38 @@
       "searchLabel": "Search",
       "tagLabel": "Tag",
       "jsDisabledTitle": "JavaScript is disabled",
-      "jsDisabledHint": "Please enable JavaScript or open the page through a local server (e.g. VS Code \"Live Server\")."
+      "jsDisabledHint": "Enable JavaScript to view the project catalog."
     },
     "detail": {
       "tocTitle": "Contents",
       "kicker": "Project",
       "back": "Back",
-      "backToProjects": "Back to Projects",
+      "backToProjects": "Back to projects",
       "contact": "Contact",
-      "miniNote": "Note: Some projects/repositories are intentionally private. Links will appear once they are public.",
-      "live": "View Live",
+      "miniNote": "Some projects and repositories are intentionally private. Links are shown when publicly available.",
+      "live": "View live",
       "github": "GitHub",
-
       "missingSections": "Invalid v1.9 project file: missing sections[].",
       "loadFailed": "Failed to load project content.",
-
       "status": {
         "active": "Active",
         "wip": "Work in progress",
         "archived": "Archived"
       },
-
       "noSections": "No sections found.",
       "noChapters": "No chapters available.",
       "noItems": "No items available.",
       "noSteps": "No steps defined.",
       "noChecklistItems": "No tasks available.",
       "unsupportedChapterType": "Unsupported chapter type:",
-
       "metaLabels": {
         "status": "Status",
         "hosting": "Hosting",
         "stack": "Stack",
         "content": "Content"
-      }
+      },
+      "closeToc": "Close table of contents",
+      "invalidSlug": "Invalid or missing project identifier."
     }
   },
   "footer": {

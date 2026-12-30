@@ -63,11 +63,15 @@
     }
   }
 
+  let renderRequest = 0;
   async function update(lang) {
+    const request = ++renderRequest;
     try {
       const data = await loadHomeContent(lang);
+      if (request !== renderRequest) return;
       renderHome(data);
     } catch (e) {
+      if (request !== renderRequest) return;
       console.error('[content-home] render failed:', e);
     }
   }

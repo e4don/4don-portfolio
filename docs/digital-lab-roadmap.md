@@ -29,3 +29,19 @@ No new private or employer-related content, real operational datasets, credentia
 
 ## Hosting
 Continue with GitHub and Cloudflare Pages. No database or backend is required for the initial release.
+
+## Foundation quality pass
+- Shared desktop/mobile language control geometry; keyboard focus and 44px mobile target.
+- Locale changes commit only the latest successful dictionary response; page renderers ignore stale responses.
+- Localized menu, icon-only close controls and document language.
+- Stable mobile TOC mount, unique IDs and active chapter state; reduced-motion scrolling.
+- Editorial polish on the main public page text and shared interface labels. Legal content remains unchanged.
+
+### Repeatable checks
+From the repository root:
+- `node tools/generate-project-cards.mjs`
+- `node tools/check-content.mjs`
+- `node tools/check-i18n.mjs`
+- Open `tools/responsive-smoke.html` on a same-origin local or branch preview and run the checks. The page is not linked in public navigation and is marked noindex. The test approximates CSS viewport sizes, not physical hardware or assistive technology.
+
+Before production, review real iOS/Android and desktop Safari/Firefox, scroll and touch interactions, and check contact form delivery with owner approval. Do not send test messages without agreement.

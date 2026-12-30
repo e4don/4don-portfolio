@@ -107,7 +107,7 @@
   // Nav Panel.
 
   // Toggle.
-  $navPanelToggle = $('<a href="#navPanel" id="navPanelToggle">Menu</a>').appendTo($wrapper);
+  $navPanelToggle = $('<a href="#navPanel" id="navPanelToggle" data-i18n="nav.menu" aria-controls="navPanel" aria-expanded="false">Menu</a>').appendTo($wrapper);
 
   // Change toggle styling once we've scrolled past the header.
   $header.scrollex({
@@ -122,7 +122,7 @@
 
   // Panel.
   $navPanel = $(
-    '<div id="navPanel">' + '<nav>' + '</nav>' + '<a href="#navPanel" class="close"></a>' + '</div>'
+    '<div id="navPanel">' + '<nav>' + '</nav>' + '<a href="#navPanel" class="close" aria-label="Close menu" data-i18n="nav.close" data-i18n-attr="aria-label"></a>' + '</div>'
   )
     .appendTo($body)
     .panel({
@@ -136,6 +136,11 @@
       visibleClass: 'is-navPanel-visible',
     });
 
+  // Keep the menu disclosure state synchronized with the panel plugin.
+  new MutationObserver(function () {
+    $navPanelToggle.attr('aria-expanded', String($body.hasClass('is-navPanel-visible')));
+  }).observe($body[0], { attributes: true, attributeFilter: ['class'] });
+
   // Get inner.
   $navPanelInner = $navPanel.children('nav');
 
@@ -144,6 +149,7 @@
 
   breakpoints.on('>medium', function () {
     // NavPanel -> Nav.
+    $body.removeClass('is-navPanel-visible');
     $navContent.appendTo($nav);
 
     // Flip icon classes.

@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "Home",
-    "description": "Portfolio & projects — automation, tech, and maker stuff."
+    "description": "Portfolio and projects in automation, web development and hands-on experiments."
   },
   "intro": {
-    "text": "Portfolio & projects — automation, tech, and things that are fun to build.<br />Take a look: projects, about, contact.",
+    "text": "Portfolio and projects in automation, technology and hands-on experiments.<br />Explore my projects, get to know me or get in touch.",
     "cta": "Continue"
   },
   "featured": {
     "kicker": "Welcome",
     "titleHtml": "My projects<br />at a glance",
-    "text": "This is where I build small and larger projects around automation, web, Raspberry Pi, and anything worth optimizing.",
+    "text": "I build projects of all sizes, exploring automation, web development, Raspberry Pi and anything worth improving.",
     "imageAlt": "Project preview",
     "cta": "View projects"
   },

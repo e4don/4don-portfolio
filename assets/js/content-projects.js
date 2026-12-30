@@ -38,11 +38,15 @@
     setText('projects-page-note', data?.header?.note);
   }
 
+  let renderRequest = 0;
   async function update(lang) {
+    const request = ++renderRequest;
     try {
       const data = await loadContent(lang);
+      if (request !== renderRequest) return;
       render(data);
     } catch (e) {
+      if (request !== renderRequest) return;
       console.error('[content-projects] render failed:', e);
     }
   }

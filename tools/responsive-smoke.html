@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>4DON — Responsive smoke test</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; color: #242a33; }
+    button { font: inherit; padding: 8px 14px; cursor: pointer; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    iframe { position: fixed; left: -2500px; top: 0; height: 900px; border: 0; }
+  </style>
+</head>
+<body>
+  <h1>Responsive navigation smoke test</h1>
+  <p>Developer-only same-origin browser checks. CSS viewport widths are simulated; physical devices, touch gestures and visual rendering still need manual review.</p>
+  <button id="run">Run tests</button>
+  <pre id="result" aria-live="polite">Ready.</pre>
+  <script>
+    const widths = [320, 360, 390, 768, 980, 981, 1024, 1280, 1440, 1920];
+    const routes = ['../index.html', '../projects.html',
+      '../projects/project.html?slug=4don-portfolio', '../about.html',
+      '../contact.html', '../legal/impressum.html', '../legal/datenschutz.html'];
+    const output = document.getElementById('result');
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+    async function until(fn, timeout = 8000) {
+      const start = Date.now();
+      while (Date.now() - start < timeout) {
+        if (fn()) return;
+        await sleep(50);
+      }
+      throw new Error('Timed out waiting for page state');
+    }
+    function assert(condition, message) {
+      if (!condition) throw new Error(message);
+    }
+    async function check(route, width) {
+      const frame = document.createElement('iframe');
+      frame.width = width;
+      const url = new URL(route, location.href);
+      url.searchParams.set('lang', 'de');
+      try {
+        await new Promise((resolve, reject) => {
+          frame.onload = resolve;
+          frame.onerror = reject;
+          frame.src = url.href;
+          document.body.append(frame);
+        });
+        const doc = frame.contentDocument;
+        const win = frame.contentWindow;
+        const mobile = width <= 980;
+        const selector = mobile ? '#navPanel' : '#nav';
+        await until(() => doc.querySelector(selector + ' .lang-switch__btn.is-de') &&
+          doc.documentElement.lang === 'de' && win.location.search.includes('lang=de'));
+        if (mobile) {
+          doc.getElementById('navPanelToggle').click();
+          await sleep(600);
+          assert(doc.body.classList.contains('is-navPanel-visible'), 'mobile panel did not open');
+        }
+        const button = doc.querySelector(selector + ' .lang-switch__btn');
+        function geometry() {
+          const rect = button.getBoundingClientRect();
+          const de = button.querySelector('.lang-switch__label--de').getBoundingClientRect();
+          const en = button.querySelector('.lang-switch__label--en').getBoundingClientRect();
+          assert(rect.width >= 76 && rect.height >= (mobile ? 44 : 30), 'toggle too small');
+          assert(rect.left >= -1 && rect.right <= doc.documentElement.clientWidth + 1, 'toggle outside viewport');
+          assert(de.left >= rect.left && en.right <= rect.right && Math.abs(de.width - en.width) < 1, 'label geometry');
+          if (!mobile) {
+            const thumb = button.querySelector('.lang-switch__thumb').getBoundingClientRect();
+            const active = button.classList.contains('is-en') ? en : de;
+            assert(Math.abs((thumb.left + thumb.width / 2) - (active.left + active.width / 2)) <= 2, 'thumb not centered');
+          }
+          assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 2, 'horizontal page overflow');
+        }
+        geometry();
+        button.click();
+        await until(() => doc.documentElement.lang === 'en' && button.classList.contains('is-en'));
+        await sleep(220);
+        geometry();
+        assert(button.getAttribute('aria-pressed') === 'true', 'incorrect language ARIA state');
+        if (mobile) assert(doc.body.classList.contains('is-navPanel-visible'), 'language switch closed panel');
+        const ids = [...doc.querySelectorAll('[id]')].map(e => e.id);
+        assert(new Set(ids).size === ids.length, 'duplicate IDs');
+        // Two rapid switches should leave the last requested locale active.
+        button.click();
+        button.click();
+        await sleep(500);
+        assert(doc.documentElement.lang === 'en' && button.classList.contains('is-en'), 'rapid switch mismatch');
+      } finally {
+        frame.remove();
+      }
+    }
+    document.getElementById('run').addEventListener('click', async (event) => {
+      event.target.disabled = true;
+      output.textContent = '';
+      let passed = 0, failed = 0;
+      // Use all widths for the navigation/detail pages and boundary widths for other templates.
+      for (const route of routes) {
+        const sizes = routes.indexOf(route) < 3 ? widths : [320, 980, 981, 1440];
+        for (const width of sizes) {
+          try {
+            await check(route, width);
+            output.textContent += 'PASS ' + width + 'px ' + route + '\n';
+            passed++;
+          } catch (error) {
+            output.textContent += 'FAIL ' + width + 'px ' + route + ': ' + error.message + '\n';
+            failed++;
+          }
+        }
+      }
+      output.textContent += '\nComplete: ' + passed + ' passed, ' + failed + ' failed.';
+      event.target.disabled = false;
+    });
+  </script>
+</body>
+</html>

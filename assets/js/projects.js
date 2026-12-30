@@ -391,7 +391,9 @@
     });
   }
 
+  let listRequest = 0;
   async function loadProjects({ reason = 'init' } = {}) {
+    const request = ++listRequest;
     const prevQ = searchEl ? String(searchEl.value || '') : '';
     const prevTag = tagEl ? String(tagEl.value || '__all__') : '__all__';
 
@@ -401,6 +403,7 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       const data = await res.json();
+      if (request !== listRequest) return;
       const projects = Array.isArray(data) ? data : data.projects;
 
       if (!Array.isArray(projects) || projects.length === 0) {
@@ -457,6 +460,7 @@
       applyAndRender(allProjects);
       bindUIEventsOnce();
     } catch (err) {
+      if (request !== listRequest) return;
       allProjects = [];
       updateMeta(0, 0);
 

@@ -1,17 +1,17 @@
 {
   "meta": {
-    "title": "Home",
-    "description": "Portfolio & Projekte — Automatisierung, Tech und Maker Stuff."
+    "title": "Startseite",
+    "description": "Portfolio und Projekte rund um Automatisierung, Webentwicklung und eigene Experimente."
   },
   "intro": {
-    "text": "Portfolio & Projekte — Automatisierung, Tech und Dinge, die Spaß machen.<br />Schau gern rein: Projekte, About, Kontakt.",
+    "text": "Portfolio und Projekte rund um Automatisierung, Technik und eigene Experimente.<br />Entdecke meine Projekte, lerne mich kennen oder nimm Kontakt auf.",
     "cta": "Weiter"
   },
   "featured": {
     "kicker": "Willkommen",
     "titleHtml": "Meine Projekte<br />auf einen Blick",
-    "text": "Hier entstehen kleine und große Projekte rund um Automation, Web, Raspberry Pi, und alles, was man optimieren kann.",
-    "imageAlt": "Projekt-Preview",
+    "text": "Hier entstehen kleine und große Projekte rund um Automatisierung, Webentwicklung, Raspberry Pi und alles, was sich verbessern lässt.",
+    "imageAlt": "Projektvorschau",
     "cta": "Zu den Projekten"
   },
   "cards": [

@@ -60,3 +60,24 @@ for (const lang of langs) {
 }
 assert.equal(structures.size, 0, 'Missing English source files');
 console.log('Content check passed for German and English.');
+
+// Shared interface dictionaries must contain the same leaf keys.
+function leafKeys(value, prefix = '') {
+  return Object.entries(value).flatMap(([key, item]) => {
+    const path = prefix ? prefix + '.' + key : key;
+    if (typeof item === 'string') return [path];
+    assert(item && typeof item === 'object' && !Array.isArray(item), 'Invalid translation: ' + path);
+    return leafKeys(item, path);
+  }).sort();
+}
+const dictionaryKeys = leafKeys(await read('assets/i18n/de.json'));
+assert.deepEqual(dictionaryKeys, leafKeys(await read('assets/i18n/en.json')), 'Interface dictionary keys differ');
+const pages = ['index.html', 'projects.html', 'projects/project.html', 'about.html',
+  'contact.html', 'legal/impressum.html', 'legal/datenschutz.html', 'assets/js/main.js'];
+for (const page of pages) {
+  const source = await fs.readFile(page, 'utf8');
+  for (const match of source.matchAll(/data-i18n="([^"]+)"/g)) {
+    assert(dictionaryKeys.includes(match[1]), `Missing translation: ${page}: ${match[1]}`);
+  }
+}
+console.log(`Interface translation check passed (${dictionaryKeys.length} keys per language).`);

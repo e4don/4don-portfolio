@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "About me",
-    "description": "Erik — Automation engineer (Germany). Automation, web, Raspberry Pi & tools."
+    "description": "Erik – automation engineer based in Germany. Automation, web development, Raspberry Pi and custom tools."
   },
   "hero": {
     "title": "About me",
-    "intro": "Hi — I’m Erik. I build things: automation, web, Raspberry Pi, tools, and small experiments that are meant to simply work in the end."
+    "intro": "Hi – I’m Erik. I build automation solutions, web projects, Raspberry Pi tools and small experiments designed to work reliably."
   },
   "profile": {
     "name": "Erik Fordon",
@@ -15,19 +15,19 @@
   "sections": {
     "mindset": {
       "title": "How I think",
-      "text": "I value clear structures, clean surfaces, and pragmatic solutions. If something is annoying, it gets automated. If something is missing, it gets built."
+      "text": "I value clear structures, clean interfaces and practical solutions. If something is annoying, I automate it. If something is missing, I build it."
     },
     "work": {
       "title": "What I work on",
       "list": [
-        "Automation & engineering topics (industry, processes, standards, clean implementation)",
+        "Automation and engineering (industry, processes, standards and reliable implementation)",
         "Web projects (small tools, dashboards, portfolio)",
         "Raspberry Pi & home setups (kiosk displays, monitoring, utilities)"
       ]
     },
     "tech": {
       "title": "Tech I like",
-      "text": "Depending on the project: Siemens / industrial stacks, web technologies (HTML, CSS, JavaScript), Node.js, APIs, Raspberry Pi — and anything that stays robust and maintainable."
+      "text": "Depending on the project: Siemens industrial automation, web technologies (HTML, CSS, JavaScript), Node.js, APIs and Raspberry Pi – always with reliability and maintainability in mind."
     }
   },
   "cta": {

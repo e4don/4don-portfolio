@@ -31,10 +31,6 @@
   const urlParams = new URLSearchParams(window.location.search);
   const slug = urlParams.get('slug');
 
-  if (!slug) {
-    console.warn('[project-detail] Missing project slug (?slug=...).');
-    return;
-  }
 
   // -----------------------------
   // 2) Helpers
@@ -109,6 +105,7 @@
   // 4) Load content
   // -----------------------------
   async function loadContent(lang) {
+    if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(t('projects.detail.invalidSlug', 'Invalid or missing project identifier.'));
     const url = `../content/${lang}/projects/${slug}.json`;
     const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) throw new Error(`Failed to load ${url} (HTTP ${res.status})`);
@@ -183,7 +180,7 @@
     const tocTitle = esc(t('projects.detail.tocTitle', 'Contents'));
 
     return `
-    <nav class="project-toc" id="projectTocNav" aria-label="Table of contents">
+    <nav class="project-toc" aria-label="${tocTitle}">
       <h2 class="project-toc__title">${tocTitle}</h2>
       <ul class="project-toc__list">${items}</ul>
     </nav>
@@ -193,7 +190,9 @@
   // -----------------------------
   // 7) Renderer (sections -> chapters)
   // -----------------------------
+  let stopTracking = () => {};
   function renderV19Sections(sections) {
+    stopTracking();
     const root = document.getElementById('project-body');
     if (!root) return;
 
@@ -202,6 +201,7 @@
       return;
     }
 
+    const openStates = new Map(Array.from(root.querySelectorAll('details[id]'), (el) => [el.id, el.open]));
     const bodyHtml = sections
       .map((sec) => {
         if (!sec || sec.type !== 'section') return '';
@@ -209,7 +209,7 @@
         const sectionId = sec.id ? String(sec.id).trim() : '';
         const title = esc(sec.title || '');
         const collapsible = !!sec.collapsible;
-        const defaultOpen = !!sec.defaultOpen;
+        const defaultOpen = openStates.get(sectionId) ?? !!sec.defaultOpen;
 
         const chapters = Array.isArray(sec.chapters) ? sec.chapters : [];
         const chaptersHtml = chapters.map((ch) => renderChapter(ch, sectionId)).join('');
@@ -247,7 +247,7 @@
     // Desktop: with chapter links
     const tocDesktop = buildTocHtml(sections, { includeChapters: true });
 
-    // Mobile panel: ONLY sections (no chapter links)
+    // Mobile panel: same section and chapter links
     const tocMobile = buildTocHtml(sections, { includeChapters: true });
 
     // Render layout:
@@ -268,11 +268,9 @@
     // Deep-link behavior (open details + scroll)
     openAndScrollToHash();
 
-    // Active highlight in TOC
-    setupTocActiveTracking();
-
-    // Mobile: Massively panel integration (same style as menu)
+    // Mount the mobile panel before tracking both TOCs.
     setupTocPanel(tocMobile);
+    setupTocActiveTracking();
 
     // Smooth scroll for all TOC links (desktop + mobile)
     setupTocLinkScrolling();
@@ -346,29 +344,35 @@
   function setupTocPanel(tocHtml) {
     if (!tocHtml) return;
 
-    // Remove older mounts (important on language switch re-render)
-    document.getElementById('tocPanelToggle')?.remove();
-    document.getElementById('tocPanel')?.remove();
+    const label = t('projects.detail.tocTitle', 'Contents');
+    const closeLabel = t('projects.detail.closeToc', 'Close table of contents');
+    let toggle = document.getElementById('tocPanelToggle');
+    let panel = document.getElementById('tocPanel');
 
-    const label = esc(t('projects.detail.tocTitle', 'Contents'));
-    // Accessibility label for the icon-only close button (no i18n key needed)
-    const closeLabel = 'Close';
+    // Keep the panel mount and its Massively handlers stable on language changes.
+    if (toggle && panel) {
+      toggle.textContent = label;
+      panel.querySelector('.project-toc')?.remove();
+      panel.insertAdjacentHTML('afterbegin', tocHtml);
+      panel.querySelector('.close')?.setAttribute('aria-label', closeLabel);
+      return;
+    }
 
-    // 1) Create toggle (append to BODY like Massively)
-    const toggle = document.createElement('a');
+    toggle = document.createElement('a');
     toggle.href = '#tocPanel';
     toggle.id = 'tocPanelToggle';
     toggle.className = 'alt';
     toggle.textContent = label;
+    toggle.setAttribute('aria-controls', 'tocPanel');
+    toggle.setAttribute('aria-expanded', 'false');
     document.body.appendChild(toggle);
 
-    // 2) Create panel (append to BODY)
-    const panel = document.createElement('div');
+    panel = document.createElement('div');
     panel.id = 'tocPanel';
     panel.innerHTML = `
-    ${tocHtml}
-    <a href="#tocPanel" class="close" aria-label="${closeLabel}"></a>
-  `;
+      ${tocHtml}
+      <a href="#tocPanel" class="close" aria-label="${esc(closeLabel)}"></a>
+    `;
     document.body.appendChild(panel);
 
     // 3) Manual open/close (guaranteed to work with your CSS)
@@ -389,15 +393,26 @@
     toggle.addEventListener('click', openPanel);
     panel.querySelector('.close')?.addEventListener('click', closePanel);
 
-    // Close on any TOC link click (nice UX)
-    panel.querySelectorAll('a[href^="#"]').forEach((a) => {
-      a.addEventListener('click', () => document.body.classList.remove(OPEN_CLASS));
+    // Delegation survives replacement of the translated links.
+    panel.addEventListener('click', (event) => {
+      if (event.target.closest('.project-toc a')) closePanel();
     });
 
-    // Close on ESC
-    window.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') document.body.classList.remove(OPEN_CLASS);
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.body.classList.contains(OPEN_CLASS)) {
+        closePanel();
+        toggle.focus();
+      }
     });
+
+    const desktop = window.matchMedia('(min-width: 981px)');
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) closePanel();
+    });
+
+    new MutationObserver(() => {
+      toggle.setAttribute('aria-expanded', String(document.body.classList.contains(OPEN_CLASS)));
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
     // 4) If Massively panel plugin exists, enhance (optional)
     if (window.jQuery?.fn?.panel) {
@@ -418,105 +433,48 @@
   // 7.3) Active section/chapter highlight (works for sidebar + mobile panel)
   // -----------------------------
   function setupTocActiveTracking() {
-    // Track both sections AND chapters
-    const allTargets = Array.from(
-      document.querySelectorAll(
-        '.project-section[id], details.project-section[id], .project-chapter[id]'
-      )
-    );
-    if (!allTargets.length) return;
+    const targets = Array.from(document.querySelectorAll('.project-section[id], .project-chapter[id]'));
+    const links = Array.from(document.querySelectorAll('.project-toc a[href^="#"]'));
+    if (!targets.length) return;
 
-    // Get nav height for offset calculation
-    function getNavHeight() {
-      const nav = document.querySelector('#nav');
-      return nav ? nav.getBoundingClientRect().height : 0;
-    }
-
-    // Update active state based on current scroll position
+    // Select the last visible heading above the reading line.
+    // Closed details must not be mistaken for visible chapters at y=0.
     function updateActiveState() {
-      const scrollPos = window.scrollY;
-      const navHeight = getNavHeight();
-      const offset = navHeight + 100; // Extra offset for better trigger point
+      const readingLine = getScrollOffset() + 16;
+      const visible = targets.filter((target) => target.getClientRects().length > 0);
+      let active = visible[0];
+      for (const target of visible) {
+        if (target.getBoundingClientRect().top <= readingLine) active = target;
+      }
+      for (const link of links) {
+        const selected = link.getAttribute('href') === '#' + active?.id;
+        link.classList.toggle('is-active', selected);
+        if (selected) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
 
-      // Find which element is currently "active" (closest to top of viewport after nav)
-      let activeId = null;
-      let closestDistance = Infinity;
-
-      allTargets.forEach((target) => {
-        const rect = target.getBoundingClientRect();
-        const elementTop = rect.top + scrollPos;
-        const distance = Math.abs(elementTop - (scrollPos + offset));
-
-        // Element is in view range and closer than previous
-        if (rect.top < window.innerHeight * 0.6 && distance < closestDistance) {
-          closestDistance = distance;
-          activeId = target.id;
-        }
+    const controller = new AbortController();
+    let frame = 0;
+    function scheduleUpdate() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updateActiveState();
       });
-
-      // If we're near the top of the page, activate first element
-      if (scrollPos < 200 && allTargets.length > 0) {
-        activeId = allTargets[0].id;
-      }
-
-      // Clear all active states
-      document
-        .querySelectorAll('.project-toc a.is-active')
-        .forEach((a) => a.classList.remove('is-active'));
-
-      // Set new active state
-      if (activeId) {
-        document
-          .querySelectorAll(`.project-toc a[href="#${CSS.escape(activeId)}"]`)
-          .forEach((a) => a.classList.add('is-active'));
-      }
     }
-
-    // Use both scroll and IntersectionObserver for best results
-    let scrollTimeout;
-    window.addEventListener(
-      'scroll',
-      () => {
-        // Throttle scroll events for performance
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(updateActiveState, 50);
-      },
-      { passive: true }
-    );
-
-    // Also use IntersectionObserver as backup
-    const obs = new IntersectionObserver(
-      (entries) => {
-        // Trigger update when any element enters/exits viewport
-        if (entries.some((e) => e.isIntersecting)) {
-          updateActiveState();
-        }
-      },
-      {
-        rootMargin: '-10% 0px -50% 0px',
-        threshold: [0, 0.1, 0.5, 1.0],
-      }
-    );
-
-    allTargets.forEach((target) => obs.observe(target));
-
-    // Initial state
-    updateActiveState();
-
-    // Update on hash change
-    window.addEventListener('hashchange', () => {
-      setTimeout(updateActiveState, 100);
+    const options = { signal: controller.signal, passive: true };
+    window.addEventListener('scroll', scheduleUpdate, options);
+    window.addEventListener('resize', scheduleUpdate, options);
+    window.addEventListener('hashchange', scheduleUpdate, options);
+    document.getElementById('project-body').addEventListener('toggle', scheduleUpdate, {
+      capture: true, signal: controller.signal,
     });
-
-    // Update on initial hash
-    const hash = (window.location.hash || '').replace('#', '').trim();
-    if (hash) {
-      setTimeout(() => {
-        document
-          .querySelectorAll(`.project-toc a[href="#${CSS.escape(hash)}"]`)
-          .forEach((a) => a.classList.add('is-active'));
-      }, 100);
-    }
+    stopTracking = () => {
+      controller.abort();
+      cancelAnimationFrame(frame);
+    };
+    updateActiveState();
   }
 
   // -----------------------------
@@ -529,7 +487,7 @@
   function getScrollOffset() {
     // Calculate offset based on sticky nav height
     const nav = document.querySelector('#nav');
-    if (nav) {
+    if (nav && nav.getClientRects().length) {
       const style = getComputedStyle(nav);
       if (style.position === 'sticky' || style.position === 'fixed') {
         // Get actual nav height + extra padding for better visual spacing
@@ -556,7 +514,7 @@
 
       window.scrollTo({
         top: Math.max(0, y),
-        behavior: 'smooth',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       });
     });
   }
@@ -584,7 +542,7 @@
         e.preventDefault();
 
         // Update URL hash manually
-        history.pushState(null, '', `#${id}`);
+        if (window.location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
 
         // Close mobile TOC panel if open
         document.body.classList.remove('is-tocPanel-visible');
@@ -693,18 +651,18 @@
     if (liveBtn) {
       if (liveHref) {
         liveBtn.setAttribute('href', liveHref);
-        show(liveBtn);
+        show(liveBtn.closest('li') || liveBtn);
       } else {
-        liveBtn.closest('li')?.remove?.();
+        hide(liveBtn.closest('li') || liveBtn);
       }
     }
 
     if (ghBtn) {
       if (githubHref) {
         ghBtn.setAttribute('href', githubHref);
-        show(ghBtn);
+        show(ghBtn.closest('li') || ghBtn);
       } else {
-        ghBtn.closest('li')?.remove?.();
+        hide(ghBtn.closest('li') || ghBtn);
       }
     }
 
@@ -745,12 +703,16 @@
   // -----------------------------
   // 10) Update flow
   // -----------------------------
+  let renderRequest = 0;
   async function update(lang) {
+    const request = ++renderRequest;
     try {
       const data = await loadContent(lang);
+      if (request !== renderRequest) return;
       render(data);
       console.info(`[project-detail] Loaded v1.9 content for ${slug} (${lang}).`);
     } catch (e) {
+      if (request !== renderRequest) return;
       console.error('[project-detail] render failed:', e);
       setHtml(
         'project-body',
