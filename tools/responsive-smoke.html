@@ -16,6 +16,7 @@
   <h1>Responsive navigation smoke test</h1>
   <p>Developer-only same-origin browser checks. CSS viewport widths are simulated; physical devices, touch gestures and visual rendering still need manual review.</p>
   <button id="run">Run tests</button>
+  <button id="narrow">Run 320px checks</button>
   <pre id="result" aria-live="polite">Ready.</pre>
   <script>
     const widths = [320, 360, 390, 768, 980, 981, 1024, 1280, 1440, 1920];
@@ -71,7 +72,13 @@
             const active = button.classList.contains('is-en') ? en : de;
             assert(Math.abs((thumb.left + thumb.width / 2) - (active.left + active.width / 2)) <= 2, 'thumb not centered');
           }
-          assert(doc.documentElement.scrollWidth <= doc.documentElement.clientWidth + 2, 'horizontal page overflow');
+          const { scrollWidth, clientWidth } = doc.documentElement;
+          const overflow = [...doc.querySelectorAll('body *')].filter(el => {
+            const rect = el.getBoundingClientRect();
+            return rect.width && rect.right > clientWidth + 2;
+          }).map(el => el.id ? '#' + el.id : el.tagName + '.' + el.className).slice(0, 5);
+          assert(scrollWidth <= clientWidth + 2,
+            'horizontal page overflow: ' + scrollWidth + '/' + clientWidth + 'px (' + overflow.join(', ') + ')');
         }
         geometry();
         button.click();
@@ -91,13 +98,14 @@
         frame.remove();
       }
     }
-    document.getElementById('run').addEventListener('click', async (event) => {
-      event.target.disabled = true;
+    async function runTests(narrowOnly) {
+      const buttons = document.querySelectorAll('button');
+      buttons.forEach(button => button.disabled = true);
       output.textContent = '';
       let passed = 0, failed = 0;
       // Use all widths for the navigation/detail pages and boundary widths for other templates.
       for (const route of routes) {
-        const sizes = routes.indexOf(route) < 3 ? widths : [320, 980, 981, 1440];
+        const sizes = narrowOnly ? [320] : routes.indexOf(route) < 3 ? widths : [320, 980, 981, 1440];
         for (const width of sizes) {
           try {
             await check(route, width);
@@ -110,8 +118,10 @@
         }
       }
       output.textContent += '\nComplete: ' + passed + ' passed, ' + failed + ' failed.';
-      event.target.disabled = false;
-    });
+      buttons.forEach(button => button.disabled = false);
+    }
+    document.getElementById('run').addEventListener('click', () => runTests(false));
+    document.getElementById('narrow').addEventListener('click', () => runTests(true));
   </script>
 </body>
 </html>
