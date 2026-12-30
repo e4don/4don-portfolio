@@ -5428,3 +5428,10 @@ body {
   border: 1px solid rgba(255, 80, 80, 0.35);
   background: rgba(255, 80, 80, 0.08);
 }
+
+/* Legal pages: allow long compound headings and links to wrap on narrow screens. */
+#legal-title,
+#legal-sections {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
