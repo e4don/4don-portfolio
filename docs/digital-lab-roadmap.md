@@ -45,3 +45,11 @@ From the repository root:
 - Open `tools/responsive-smoke.html` on a same-origin local or branch preview and run the checks. The page is not linked in public navigation and is marked noindex. The test approximates CSS viewport sizes, not physical hardware or assistive technology.
 
 Before production, review real iOS/Android and desktop Safari/Firefox, scroll and touch interactions, and check contact form delivery with owner approval. Do not send test messages without agreement.
+
+## Digital Lab landing page — design iteration 1
+- Replace the splash-screen layout on the home page with a compact brand header, bilingual editorial hero, selected public projects, and a personal introduction.
+- Reuse the existing 4DON mark, purple artwork, portrait and Massively navigation. All new styling lives in `assets/css/home-lab.css` and is scoped to the home page.
+- Selected project titles, descriptions, tags and detail links come from the generated public catalog; `home.json` only specifies the selection and bilingual editorial labels.
+- Do not display project screenshots containing identifiable home locations or real infrastructure details on the home page. Existing public project imagery should be reviewed separately before the next release.
+- Lab, Tools and Journal navigation will be introduced only when real content exists. No empty routes or simulated features.
+- The smoke-test page now includes a focused home-page matrix, including DE/EN headline and project-link checks.

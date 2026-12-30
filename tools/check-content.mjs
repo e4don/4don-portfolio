@@ -81,3 +81,32 @@ for (const page of pages) {
   }
 }
 console.log(`Interface translation check passed (${dictionaryKeys.length} keys per language).`);
+
+// The home page references public project cards rather than duplicating their metadata.
+const homeDe = await read('content/de/home.json');
+const homeEn = await read('content/en/home.json');
+function homeKeys(value, prefix = '') {
+  return Object.entries(value).flatMap(([key, item]) => {
+    const path = prefix ? prefix + '.' + key : key;
+    if (typeof item === 'string') {
+      assert(item.trim(), 'Empty home string: ' + path);
+      return [path];
+    }
+    if (Array.isArray(item)) return [path];
+    assert(item && typeof item === 'object', 'Invalid home field: ' + path);
+    return homeKeys(item, path);
+  }).sort();
+}
+assert.deepEqual(homeKeys(homeDe), homeKeys(homeEn), 'Home locale keys differ');
+assert.deepEqual(homeDe.projects.featuredSlugs, homeEn.projects.featuredSlugs, 'Home project selection differs');
+for (const lang of langs) {
+  const home = lang === 'de' ? homeDe : homeEn;
+  const cards = await read(`content/${lang}/projects.cards.json`);
+  const slugs = home.projects.featuredSlugs;
+  assert.equal(new Set(slugs).size, slugs.length, 'Duplicate featured project');
+  for (const slug of slugs) {
+    assert(cards.some(card => card.slug === slug && card.visibility === 'public' && card.kind === 'project'),
+      'Featured project is missing or not public: ' + slug);
+  }
+}
+console.log('Home content check passed: aligned locales and public catalog references.');

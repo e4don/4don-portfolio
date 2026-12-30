@@ -7,7 +7,7 @@ Live: https://www.4don.com
 
 # Version History
 
-## Development preview — v2.0 Digital Lab foundation
+## Development preview — v2.0 Digital Lab foundation and home design
 
 **Status:** Work in progress; not released.
 
@@ -16,6 +16,8 @@ Live: https://www.4don.com
 - Preserve legacy project URLs, refresh sitemap targets, and introduce an optional `card.kind` for future Lab, Tools and Journal views.
 - Add a read-only content consistency check: `node tools/check-content.mjs`.
 - Draft an English translation with matching chapter IDs for the 4DON story.
+- Stabilize bilingual responsive navigation, the project TOC and narrow-screen layout; add locale and browser smoke checks.
+- Introduce the Digital Lab home design with selected public projects drawn from the catalog, a localized hero, and a personal introduction.
 - See [Digital Lab roadmap](docs/digital-lab-roadmap.md) for the staging and release plan.
 
 

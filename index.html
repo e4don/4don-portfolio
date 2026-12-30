@@ -6,19 +6,19 @@
 -->
 <html lang="de">
   <head>
-    <title>4DON.com</title>
+    <title>4DON — Persönliches Digital Lab</title>
     <link rel="canonical" href="https://www.4don.com/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="4DON" />
-    <meta property="og:title" content="4DON.com" />
-    <meta property="og:description" content="Portfolio & Projekte — Automatisierung, Tech und Maker Stuff." />
+    <meta property="og:title" content="4DON — Persönliches Digital Lab" />
+    <meta property="og:description" content="Persönliches Digital Lab für Automatisierung, Software und Technik." />
     <meta property="og:url" content="https://www.4don.com/" />
     <meta property="og:image" content="https://www.4don.com/assets/images/og/og-default-4don-1200x630.png" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="4DON.com" />
-    <meta name="twitter:description" content="Portfolio & Projekte — Automatisierung, Tech und Maker Stuff." />
+    <meta name="twitter:title" content="4DON — Persönliches Digital Lab" />
+    <meta name="twitter:description" content="Persönliches Digital Lab für Automatisierung, Software und Technik." />
     <meta name="twitter:image" content="https://www.4don.com/assets/images/og/og-default-4don-1200x630.png" />
 
     <meta charset="utf-8" />
@@ -43,46 +43,33 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicons/icon-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="assets/favicons/icon-512.png" />
 
-    <meta name="description" content="4don — Projekte, Automatisierung, Tech & Maker Stuff." />
+    <meta name="description" content="4DON — Persönliches Digital Lab für Automatisierung, Software und Technik." />
 
     <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/home-lab.css" />
     <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
   </head>
 
-  <body class="is-preload has-sticky-nav">
+  <body class="is-preload has-sticky-nav digital-lab-home">
     <!-- Wrapper -->
     <div id="wrapper" class="fade-in">
-      <!-- Intro -->
-      <div id="intro">
-        <h1 class="intro-brand">
-          <img src="assets/img/4don-mark.svg" alt="4don" class="intro-logo" />
-          <span>4DON</span>
-        </h1>
-
-        <p id="home-intro-text">
-          Portfolio & Projekte — Automatisierung, Tech und Dinge, die Spaß machen.<br />
-          Schau gern rein: Projekte, About, Kontakt.
-        </p>
-
-        <ul class="actions">
-          <li><a href="#header" class="button icon solid solo fa-arrow-down scrolly" id="home-intro-cta">Weiter</a></li>
-        </ul>
-      </div>
-
-      <!-- Header -->
+      <!-- Compact brand header; the existing navigation remains unchanged. -->
       <header id="header">
-        <a href="index.html" class="logo">4don</a>
+        <a href="index.html" class="logo">
+          <img src="assets/img/4don-mark.svg" width="32" height="32" alt="" />
+          <span>4DON</span>
+        </a>
       </header>
 
       <!-- Nav -->
       <nav id="nav">
         <ul class="links">
-          <li class="active"><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li class="active"><a href="index.html" data-i18n="nav.home">Startseite</a></li>
           <li><a href="projects.html" data-i18n="nav.projects">Projekte</a></li>
           <li><a href="about.html" data-i18n="nav.about">Über mich</a></li>
           <li><a href="contact.html" data-i18n="nav.contact">Kontakt</a></li>
-          <li><a href="legal/impressum.html" data-i18n="nav.imprint">Imprint</a></li>
-          <li><a href="legal/datenschutz.html" data-i18n="nav.privacy">Privacy</a></li>
+          <li><a href="legal/impressum.html" data-i18n="nav.imprint">Impressum</a></li>
+          <li><a href="legal/datenschutz.html" data-i18n="nav.privacy">Datenschutz</a></li>
         </ul>
 
         <ul class="icons">
@@ -124,60 +111,54 @@
         </ul>
       </nav>
 
-      <!-- Main -->
-      <div id="main">
-        <!-- Featured Post -->
-        <article class="post featured">
-          <header class="major">
-            <span class="date" id="home-featured-kicker">Willkommen</span>
-            <h2>
-              <a href="projects.html" id="home-featured-title">Meine Projekte<br />auf einen Blick</a>
-            </h2>
-            <p id="home-featured-text">
-              Hier entstehen kleine und große Projekte rund um Automation, Web, Raspberry Pi, und alles, was man optimieren kann.
+      <!-- Digital Lab home: content comes from home.json and the generated catalog. -->
+      <main id="main">
+        <section class="lab-hero" aria-labelledby="lab-headline">
+          <div class="lab-hero__copy">
+            <p class="lab-eyebrow" id="lab-label">Persönliches Digital Lab</p>
+            <h1 id="lab-headline">
+              <span id="lab-headline-main">Technik verstehen.</span>
+              <span class="lab-accent" id="lab-headline-accent">Ideen umsetzen.</span>
+            </h1>
+            <p class="lab-hero__description" id="lab-intro">
+              Ein Ort für Automatisierung, Software und eigene Experimente. Ich dokumentiere, was ich baue, wie es funktioniert und was ich dabei lerne.
             </p>
-          </header>
-
-          <a href="projects.html" class="image main">
-            <img src="assets/images/projects.png" id="home-featured-image" alt="Projekt-Preview" />
-          </a>
-
-          <ul class="actions special">
-            <li><a href="projects.html" class="button large" id="home-featured-cta">Zu den Projekten</a></li>
-          </ul>
-        </article>
-
-        <!-- Posts (Home-Teaser Cards) -->
-        <section class="posts">
-          <article>
-            <header>
-              <span class="date" id="home-card-0-kicker">Kurzprofil</span>
-              <h2><a href="about.html" id="home-card-0-title">Über mich</a></h2>
-            </header>
-            <a href="about.html" class="image fit">
-              <img src="assets/images/aboutme.png" id="home-card-0-image" alt="Über mich" />
-            </a>
-            <p id="home-card-0-text">Wer ich bin, was ich mache und welche Themen mich aktuell am meisten reizen.</p>
-            <ul class="actions special">
-              <li><a href="about.html" class="button" id="home-card-0-cta">Öffnen</a></li>
-            </ul>
-          </article>
-
-          <article>
-            <header>
-              <span class="date" id="home-card-1-kicker">Kontakt</span>
-              <h2><a href="contact.html" id="home-card-1-title">Schreib mir</a></h2>
-            </header>
-            <a href="contact.html" class="image fit">
-              <img src="assets/images/contact.png" id="home-card-1-image" alt="Kontakt" />
-            </a>
-            <p id="home-card-1-text">Fragen, Ideen oder Feedback? Ich freue mich über Nachrichten.</p>
-            <ul class="actions special">
-              <li><a href="contact.html" class="button" id="home-card-1-cta">Kontakt</a></li>
-            </ul>
-          </article>
+            <div class="lab-hero__actions">
+              <a class="lab-button lab-button--primary" href="projects.html" id="lab-projects-cta">Projekte entdecken <span aria-hidden="true">→</span></a>
+              <a class="lab-button lab-button--quiet" href="about.html" id="lab-about-cta">Über mich</a>
+            </div>
+          </div>
+          <div class="lab-hero__visual">
+            <img src="assets/images/projects.png" alt="Laptop mit Code-Editor in violettem Licht" id="lab-hero-image" width="768" height="576" fetchpriority="high" />
+          </div>
         </section>
-      </div>
+
+        <section class="lab-projects" aria-labelledby="lab-projects-title">
+          <div class="lab-section-heading">
+            <div>
+              <h2 id="lab-projects-title">Ausgewählte Projekte</h2>
+              <p id="lab-projects-intro">Von der Idee bis zur Umsetzung – mit echten Erkenntnissen aus der Praxis.</p>
+            </div>
+            <a href="projects.html" class="lab-text-link" id="lab-all-projects">Alle Projekte <span aria-hidden="true">→</span></a>
+          </div>
+          <div id="lab-project-grid" class="lab-project-grid">
+            <p id="lab-project-fallback"><a href="projects.html">Zur Projektübersicht</a></p>
+          </div>
+        </section>
+
+        <section class="lab-person" aria-labelledby="lab-person-title">
+          <img src="assets/images/profile.png" alt="Erik Fordon" width="512" height="512" loading="lazy" decoding="async" />
+          <div>
+            <h2 id="lab-person-title">Hi, ich bin Erik.</h2>
+            <p id="lab-person-role" class="lab-person__role">Automationsingenieur · Technikenthusiast</p>
+            <p id="lab-person-text">Ich mag klare Strukturen, pragmatische Lösungen und Projekte, bei denen ich etwas Neues lerne. 4DON ist mein persönliches Arbeitsbuch für genau diese Ideen.</p>
+            <div class="lab-person__actions">
+              <a href="about.html" class="lab-text-link" id="lab-person-cta">Mehr über mich <span aria-hidden="true">→</span></a>
+              <a href="contact.html" class="lab-text-link" id="lab-contact-cta">Kontakt <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <!-- Footer (Content) -->
       <footer id="footer" class="footer-4don">
@@ -222,7 +203,7 @@
       <!-- Copyright (Bottom bar) -->
 <div id="copyright">
   <ul>
-    <li data-i18n="copyright.rights">© 4don — All rights reserved.</li>
+    <li data-i18n="copyright.rights">© 4don — Alle Rechte vorbehalten.</li>
     <li><a href="legal/impressum.html" data-i18n="copyright.imprint">Impressum</a></li>
     <li><a href="legal/datenschutz.html" data-i18n="copyright.privacy">Datenschutz</a></li>
     <li class="credit">

@@ -17,6 +17,7 @@
   <p>Developer-only same-origin browser checks. CSS viewport widths are simulated; physical devices, touch gestures and visual rendering still need manual review.</p>
   <button id="run">Run tests</button>
   <button id="narrow">Run 320px checks</button>
+  <button id="home">Run home checks</button>
   <pre id="result" aria-live="polite">Ready.</pre>
   <script>
     const widths = [320, 360, 390, 768, 980, 981, 1024, 1280, 1440, 1920];
@@ -81,11 +82,24 @@
             'horizontal page overflow: ' + scrollWidth + '/' + clientWidth + 'px (' + overflow.join(', ') + ')');
         }
         geometry();
+        const isHome = route === '../index.html';
+        if (isHome) {
+          await until(() => doc.querySelectorAll('.lab-project-card').length === 3);
+          assert(doc.querySelector('#lab-headline-main').textContent === 'Technik verstehen.', 'German home copy missing');
+          assert([...doc.querySelectorAll('.lab-project-card__link')].every(link =>
+            new URL(link.href).searchParams.get('lang') === 'de'), 'German project links missing locale');
+        }
         button.click();
         await until(() => doc.documentElement.lang === 'en' && button.classList.contains('is-en'));
         await sleep(220);
         geometry();
         assert(button.getAttribute('aria-pressed') === 'true', 'incorrect language ARIA state');
+        if (isHome) {
+          await until(() => doc.querySelector('#lab-headline-main').textContent === 'Understand technology.' &&
+            [...doc.querySelectorAll('.lab-project-card__link')].every(link =>
+              new URL(link.href).searchParams.get('lang') === 'en'));
+          geometry();
+        }
         if (mobile) assert(doc.body.classList.contains('is-navPanel-visible'), 'language switch closed panel');
         const ids = [...doc.querySelectorAll('[id]')].map(e => e.id);
         assert(new Set(ids).size === ids.length, 'duplicate IDs');
@@ -98,13 +112,13 @@
         frame.remove();
       }
     }
-    async function runTests(narrowOnly) {
+    async function runTests(narrowOnly, homeOnly = false) {
       const buttons = document.querySelectorAll('button');
       buttons.forEach(button => button.disabled = true);
       output.textContent = '';
       let passed = 0, failed = 0;
       // Use all widths for the navigation/detail pages and boundary widths for other templates.
-      for (const route of routes) {
+      for (const route of homeOnly ? routes.slice(0, 1) : routes) {
         const sizes = narrowOnly ? [320] : routes.indexOf(route) < 3 ? widths : [320, 980, 981, 1440];
         for (const width of sizes) {
           try {
@@ -122,6 +136,7 @@
     }
     document.getElementById('run').addEventListener('click', () => runTests(false));
     document.getElementById('narrow').addEventListener('click', () => runTests(true));
+    document.getElementById('home').addEventListener('click', () => runTests(false, true));
   </script>
 </body>
 </html>

@@ -1,35 +1,34 @@
 {
   "meta": {
-    "title": "Home",
-    "description": "Portfolio and projects in automation, web development and hands-on experiments."
+    "title": "Personal Digital Lab",
+    "description": "4DON – Erik’s personal digital lab for automation, software and technology. Projects that explain what works and why."
   },
-  "intro": {
-    "text": "Portfolio and projects in automation, technology and hands-on experiments.<br />Explore my projects, get to know me or get in touch.",
-    "cta": "Continue"
+  "hero": {
+    "label": "Personal Digital Lab",
+    "headline": "Understand technology.",
+    "accent": "Bring ideas to life.",
+    "text": "A space for automation, software and hands-on experiments. I document what I build, how it works and what I learn along the way.",
+    "projectsCta": "Explore projects",
+    "aboutCta": "About me",
+    "imageAlt": "Laptop with a code editor in purple ambient light"
   },
-  "featured": {
-    "kicker": "Welcome",
-    "titleHtml": "My projects<br />at a glance",
-    "text": "I build projects of all sizes, exploring automation, web development, Raspberry Pi and anything worth improving.",
-    "imageAlt": "Project preview",
-    "cta": "View projects"
+  "projects": {
+    "title": "Selected projects",
+    "intro": "From idea to implementation, with practical lessons along the way.",
+    "allCta": "All projects",
+    "cardCta": "View project",
+    "fallback": "Browse all projects",
+    "featuredSlugs": [
+      "4don-portfolio",
+      "rmv-morning-display",
+      "pi-hole-setup"
+    ]
   },
-  "cards": [
-    {
-      "kicker": "Quick profile",
-      "title": "About me",
-      "text": "Who I am, what I do, and the topics I’m currently most excited about.",
-      "imageAlt": "About me",
-      "cta": "Open",
-      "href": "about.html"
-    },
-    {
-      "kicker": "Contact",
-      "title": "Message me",
-      "text": "Questions, ideas, or feedback? I’m happy to hear from you.",
-      "imageAlt": "Contact",
-      "cta": "Contact",
-      "href": "contact.html"
-    }
-  ]
+  "person": {
+    "title": "Hi, I’m Erik.",
+    "role": "Automation engineer · Technology enthusiast",
+    "text": "I enjoy clear structures, practical solutions and projects that teach me something new. 4DON is my personal working notebook for those ideas.",
+    "aboutCta": "More about me",
+    "contactCta": "Get in touch"
+  }
 }
