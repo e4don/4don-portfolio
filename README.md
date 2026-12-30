@@ -7,6 +7,18 @@ Live: https://www.4don.com
 
 # Version History
 
+## Development preview — v2.0 Digital Lab foundation
+
+**Status:** Work in progress; not released.
+
+- Define AI collaboration and production protection rules in `AGENTS.md`.
+- Restore the existing RMV Morning Display and Pi-hole public documentation in the v1.9 content model (DE/EN); their implementation repositories remain unpublished.
+- Preserve legacy project URLs, refresh sitemap targets, and introduce an optional `card.kind` for future Lab, Tools and Journal views.
+- Add a read-only content consistency check: `node tools/check-content.mjs`.
+- Draft an English translation with matching chapter IDs for the 4DON story.
+- See [Digital Lab roadmap](docs/digital-lab-roadmap.md) for the staging and release plan.
+
+
 ------------------------------------------------------------------------
 
 ## v1.9.1 — TOC Refinement & Scroll Behavior Stabilization

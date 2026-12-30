@@ -420,8 +420,8 @@
         return;
       }
 
-      // Sort newest first
-      projects.sort((a, b) => parseDate(b.date) - parseDate(a.date));
+      // Keep pinned entries first, then sort newest first.
+      projects.sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || parseDate(b.date) - parseDate(a.date));
       allProjects = projects;
 
       // Build tag dropdown BEFORE restoring state

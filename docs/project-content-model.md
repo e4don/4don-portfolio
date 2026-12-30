@@ -247,3 +247,8 @@ Each project file MUST contain:
   },
   "sections": []
 }
+
+
+## v2 foundation: card kind and publication
+
+`card.kind` is optional and defaults to `project`. Allowed values: `project`, `experiment`, `tool`, `article`. The generator emits the normalized kind alongside existing card fields; the detail renderer remains shared. `visibility` controls listing only. The repository and branch previews are public, so never commit private content. Public documentation of a private implementation may use `visibility: public` with no GitHub or live URL.

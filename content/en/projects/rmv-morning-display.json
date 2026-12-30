@@ -1,0 +1,105 @@
+{
+  "card": {
+    "title": "RMV Morning Display",
+    "date": "2026-01",
+    "description": "An info display for departures, a leave-by timer, and a map (Raspberry Pi kiosk).",
+    "image": "assets/images/projects/rmv-morning-display.png",
+    "github": "",
+    "visibility": "public",
+    "tags": [
+      "Raspberry Pi",
+      "Node.js",
+      "Kiosk",
+      "OpenStreetMap",
+      "API"
+    ],
+    "kind": "project",
+    "pinned": false
+  },
+  "meta": {
+    "title": "RMV Morning Display",
+    "subtitle": "A Raspberry Pi kiosk display for everyday use",
+    "description": "An info display for departures, a leave-by timer, and a map (Raspberry Pi kiosk).",
+    "date": "2026-01",
+    "tags": [
+      "Raspberry Pi",
+      "Node.js",
+      "Kiosk",
+      "OpenStreetMap",
+      "API"
+    ],
+    "stack": "Node.js / Web UI / Raspberry Pi",
+    "cover": {
+      "src": "../assets/images/projects/rmv-morning-display.png",
+      "alt": "RMV Morning Display"
+    },
+    "content": "Public project documentation; implementation not published"
+  },
+  "sections": [
+    {
+      "type": "section",
+      "id": "idea",
+      "title": "Idea",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "text",
+          "id": "purpose",
+          "title": "What the display should do",
+          "body": [
+            "The RMV Morning Display is a kiosk dashboard for departures, leave-by information and a map. Its purpose is to make orientation possible at a single glance."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "features",
+      "title": "Features",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "list",
+          "id": "display",
+          "title": "Display",
+          "items": [
+            "Departure list with clear priorities",
+            "Map for orientation (OpenStreetMap)",
+            "Kiosk and fullscreen view"
+          ]
+        },
+        {
+          "type": "list",
+          "id": "reliability",
+          "title": "Reliability",
+          "items": [
+            "Maintainable continuous operation",
+            "Interface designed for quick orientation",
+            "Remote configuration planned for later"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "roadmap",
+      "title": "Roadmap",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "list",
+          "id": "next",
+          "title": "Possible extensions",
+          "items": [
+            "Remote settings without using the display",
+            "Optional, secure admin interface",
+            "Further improvements to clock, date and header"
+          ]
+        }
+      ]
+    }
+  ]
+}

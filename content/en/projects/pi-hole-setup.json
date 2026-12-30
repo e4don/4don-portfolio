@@ -1,0 +1,101 @@
+{
+  "card": {
+    "title": "Pi-hole Setup",
+    "date": "2025-12",
+    "description": "Pi-hole setup, logging/backup strategies, and robust DNS configuration (FritzBox, static IPs, etc.).",
+    "image": "assets/images/projects/pi-hole.png",
+    "github": "",
+    "visibility": "public",
+    "tags": [
+      "Raspberry Pi",
+      "Networking",
+      "DNS"
+    ],
+    "kind": "project",
+    "pinned": false
+  },
+  "meta": {
+    "title": "Pi-hole Setup",
+    "subtitle": "A maintainable DNS setup for the home network",
+    "description": "Pi-hole setup, logging/backup strategies, and robust DNS configuration (FritzBox, static IPs, etc.).",
+    "date": "2025-12",
+    "tags": [
+      "Raspberry Pi",
+      "Networking",
+      "DNS"
+    ],
+    "stack": "Raspberry Pi / Pi-hole / FRITZ!Box",
+    "cover": {
+      "src": "../assets/images/projects/pi-hole.png",
+      "alt": "Pi-hole Setup"
+    },
+    "content": "Public project documentation; implementation not published"
+  },
+  "sections": [
+    {
+      "type": "section",
+      "id": "idea",
+      "title": "Why Pi-hole?",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "text",
+          "id": "purpose",
+          "title": "Goal",
+          "body": [
+            "This project explores controlled DNS for a home network. The goal is a stable, understandable configuration that remains maintainable over time."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "features",
+      "title": "Setup and maintenance",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "list",
+          "id": "setup",
+          "title": "Core setup",
+          "items": [
+            "Static IPs and router integration",
+            "FRITZ!Box DNS configuration",
+            "Reliable everyday DNS"
+          ]
+        },
+        {
+          "type": "list",
+          "id": "maintenance",
+          "title": "Maintenance",
+          "items": [
+            "Backup and restore strategy",
+            "Logging and monitoring ideas",
+            "Reliability in continuous operation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "roadmap",
+      "title": "Roadmap",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "list",
+          "id": "next",
+          "title": "Possible extensions",
+          "items": [
+            "Restore documentation",
+            "A second DNS server as possible redundancy",
+            "Minimal dashboard or health check"
+          ]
+        }
+      ]
+    }
+  ]
+}

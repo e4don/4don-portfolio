@@ -2,7 +2,7 @@
   "card": {
     "title": "4don Portfolio",
     "date": "2026-02",
-    "description": "Meine minimalistische Projektplattform: i18n (DE/EN), Search & Tag-Filter, dynamische Projektseiten (JSON → UI) und ein sauberer Go-Live Workflow über Cloudflare Pages.",
+    "description": "My minimalist project platform: single-source content (JSON → UI), DE/EN localization, search and tag filters, dynamic detail pages and a repeatable Cloudflare Pages release workflow.",
     "image": "assets/images/projects/4don-portfolio.png",
     "tags": [
       "Portfolio",
@@ -11,7 +11,7 @@
       "Vanilla JS",
       "Cloudflare Pages",
       "GitHub",
-      "SPA Back-Navigation"
+      "Content Model v1.9"
     ],
     "github": "https://github.com/e4don/4don-portfolio",
     "visibility": "public",
@@ -19,10 +19,15 @@
   },
   "meta": {
     "title": "4don Portfolio",
-    "subtitle": "Eine Projektplattform, die Entwicklung sichtbar macht",
-    "description": "4don Portfolio — minimalistische Projektplattform mit dynamischer Projektübersicht (JSON → UI), i18n, Search/Filter, SPA-like Back-Navigation und sauberem Go-Live Setup via Cloudflare Pages.",
+    "subtitle": "A documented journey from idea to structure to a scalable project platform",
+    "description": "A minimalist project platform with single-source JSON content, localization, generated listings, dynamic detail pages and a reproducible Cloudflare Pages deployment workflow.",
     "date": "2026-02-05",
-    "tags": ["portfolio", "4don", "architecture", "v1.9"],
+    "tags": [
+      "portfolio",
+      "4don",
+      "architecture",
+      "v1.9"
+    ],
     "status": "active",
     "hosting": "Cloudflare Pages",
     "stack": "HTML / CSS / Vanilla JS",
@@ -39,48 +44,57 @@
   "sections": [
     {
       "type": "section",
-      "id": "story",
-      "title": "Story",
+      "id": "overview",
+      "title": "Overview",
+      "navTitle": "0. Overview",
       "collapsible": true,
       "defaultOpen": true,
       "chapters": [
         {
-          "type": "text",
-          "id": "motivation",
-          "title": "Motivation",
-          "body": [
-            "Das 4don Portfolio entstand aus dem Wunsch heraus, eigene Projekte nicht nur zu präsentieren, sondern deren Entstehung nachvollziehbar zu dokumentieren.",
-            "Der Fokus liegt bewusst auf Motivation, Lernprozess, Entscheidungen und Iterationen – nicht nur auf dem Endergebnis."
+          "type": "list",
+          "id": "highlights",
+          "navTitle": "0.1 Highlights",
+          "title": "Highlights",
+          "items": [
+            "Single source of truth: content/{lang}/projects/<slug>.json",
+            "Generator: tools/generate-project-cards.mjs → projects.cards.json",
+            "Dynamic detail page: projects/project.html?slug=<slug>",
+            "Clean localization: UI text separate from project content",
+            "Search, tag filters, sorting, pinned entries and visibility",
+            "Cloudflare Pages deployment via GitHub (dev → PR → main)"
           ]
         },
         {
           "type": "text",
-          "id": "problem",
-          "title": "Problemstellung",
+          "id": "goal",
+          "navTitle": "0.2 Goal",
+          "title": "Goal",
           "body": [
-            "Klassische Portfolios zeigen Ergebnisse, skalieren aber schlecht, sobald viele Projekte entstehen.",
-            "Texte, Übersetzungen und Struktur werden schnell unübersichtlich und schwer wartbar."
+            "4don.com is not a showcase but a growing project archive: motivations, decisions, obstacles and solutions.",
+            "The platform should scale without copy-and-paste chaos. Clearly modeled content can be maintained consistently in German and English."
           ]
-        }
-      ]
-    },
-    {
-      "type": "section",
-      "id": "how-to",
-      "title": "How-To",
-      "collapsible": true,
-      "defaultOpen": false,
-      "chapters": [
+        },
         {
-          "type": "steps",
-          "id": "architecture",
-          "title": "Grundarchitektur",
-          "steps": [
-            { "label": "Step 1", "text": "Trennung von Layout (HTML/CSS) und Content (JSON)" },
-            { "label": "Step 2", "text": "Zentrale Projektübersicht über JSON" },
+          "type": "checklist",
+          "id": "scope",
+          "navTitle": "0.3 Scope",
+          "title": "Scope (v1.9 content phase)",
+          "items": [
             {
-              "label": "Step 3",
-              "text": "Dynamische Projekt-Detailseiten über einen gemeinsamen Renderer"
+              "text": "Finalize the story (chapters 1–8)",
+              "done": false
+            },
+            {
+              "text": "Add how-to chapters (phase 2)",
+              "done": false
+            },
+            {
+              "text": "Add deep dives and advanced details (phase 3)",
+              "done": false
+            },
+            {
+              "text": "Run the generator and test listings and details",
+              "done": false
             }
           ]
         }
@@ -88,18 +102,169 @@
     },
     {
       "type": "section",
-      "id": "deep-dive",
-      "title": "Deep Dive & Profi-Details",
+      "id": "story",
+      "title": "Story",
+      "navTitle": "1. Story",
+      "collapsible": true,
+      "defaultOpen": true,
+      "chapters": [
+        {
+          "type": "text",
+          "id": "why",
+          "navTitle": "1.1 Why",
+          "title": "Why I built 4don.com",
+          "body": [
+            "I have always enjoyed working on personal technology and software projects out of curiosity. Understanding things, experimenting and making them work are the point.",
+            "My first larger project began in 2011/2012 with a Raspberry Pi Model B. I ran a self-hosted Apache server and built a simple WordPress website under the domain 4don.com, registered with United Domains.",
+            "The setup was anything but convenient: no managed hosting, automation or Git, and plenty of trial and error. That was how I learned.",
+            "Eventually I ran out of time, repurposed the Raspberry Pi for Kodi and the website disappeared.",
+            "AI-assisted development renewed my motivation to build projects properly, including the RMV Morning Display on a Raspberry Pi Zero 2 W and Pi-hole on my original Raspberry Pi.",
+            "I learned faster, understood connections and kept going instead of getting frustrated. AI helped me understand, analyze and refine ideas rather than just handing me solutions.",
+            "The goal today is a structured modern website that shares experiences, discusses obstacles openly, explains solutions and introduces me as someone who enjoys learning, experimenting and finishing things.",
+            "4don.com is a growing archive, not a perfect end product. Tutorials often show only the result; I want to record mistakes, detours and discoveries too."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "vscode",
+          "navTitle": "1.2 VS Code",
+          "title": "From Notepad++ to VS Code",
+          "body": [
+            "Before 4don.com I worked mainly with Notepad++: open a file, edit, save and move on.",
+            "That worked for individual HTML or PHP files, but larger projects with folders, CSS, JavaScript and assets became difficult to navigate.",
+            "The main problem was not the editor but the lack of project-level thinking: no overview, connections between files, history or distinction between experiments and stable work.",
+            "Moving to VS Code was initially overwhelming. Explorers, tabs, status bars, warnings, suggestions, a terminal and Git hints were new. Most importantly, it wanted a whole project folder, not just one file.",
+            "I realized I was working on a project state rather than a collection of individual files. Once the whole 4don folder was open, paths, context and dependencies made sense.",
+            "I kept the setup simple, adding Live Server, Prettier, HTML/CSS IntelliSense and basic Git support.",
+            "The console and the abstract nature of Git were the biggest hurdles. Understanding that PowerShell runs in the project context was the breakthrough: I started changing states rather than isolated files.",
+            "Connecting to GitHub made it clear what I changed, when and why. Mistakes stopped being irreversible because previous states were available."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "domain",
+          "navTitle": "1.3 Domain",
+          "title": "From domain to website (United Domains, Cloudflare and legacy configuration)",
+          "body": [
+            "Once I decided to revive 4don.com, I needed to bring the domain, hosting and website together without starting from scratch.",
+            "The domain had existed for years at United Domains but was unused. DNS entries had accumulated and their purpose was no longer documented.",
+            "I chose Cloudflare for HTTPS, caching, GitHub-based deployment and centralized DNS, security and performance management.",
+            "The first step was a nameserver change. The domain stayed with United Domains while DNS management moved to Cloudflare.",
+            "Old DNS entries and forgotten links became the first real challenge, including a cloudflared tunnel from a previous Home Assistant setup. Subdomains were occupied and requests went to unexpected destinations.",
+            "I learned that old configurations remain active and interact with routing. Once the tunnel was no longer needed for the website and remote access had been handled separately, the obsolete link could be removed.",
+            "Before publishing, I wanted clear records, a consistent www-to-apex redirect and an unambiguous relationship between this domain and this project.",
+            "The difficult part was not the mechanics, but deciding what still belonged to the domain and what could safely go."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "github",
+          "navTitle": "1.4 GitHub",
+          "title": "GitHub as the foundation (repository, branches and workflow)",
+          "body": [
+            "With the domain and hosting in place, I wanted a reliable foundation for changes, history and a clear workflow instead of uploading files and experimenting directly in production.",
+            "GitHub changed how I thought: a folder became a series of versions. I could see not just what changed but why, when and how to return to a previous state.",
+            "I created a dedicated repository to centralize files, track development and enable automated deployment. That encouraged a clearer folder structure.",
+            "Working directly on main could make a mistake live immediately. That was especially risky while learning Git and deployment.",
+            "Branches became a safety net: dev for development and experiments, main for the stable website. This was about protecting my work rather than creating an enterprise process.",
+            "Small, meaningful commits turned out to be especially useful. Five clear steps are easier to understand and debug than a single huge rewrite."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "pages",
+          "navTitle": "1.5 Pages",
+          "title": "Cloudflare Pages: working locally, but not online",
+          "body": [
+            "Next I wanted GitHub changes to go online automatically, without manual uploads or confusion over file locations. Cloudflare Pages was the deployment choice.",
+            "Everything worked locally: paths, styles, assets and changes. There was no obvious reason for a different online result.",
+            "The first deployment was confusing. Some styles and images were missing, navigation behaved differently and refreshing sometimes helped.",
+            "My first assumption was a code problem. I repeatedly checked paths, CSS and HTML because the local version worked.",
+            "I had not yet accounted for differences between the local server and the deployed environment, including caching, redirects, DNS and CDN behavior.",
+            "Cached content was particularly confusing: changes were deployed but not always visible. Hard reloads and other browsers helped distinguish deployment from delivery.",
+            "The key shift was to investigate the entire delivery path: deployment, path resolution, redirects, caching and domain mapping, rather than automatically blaming code.",
+            "I started thinking systemically: not only why a file failed to load, but how it reached the browser."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "template",
+          "navTitle": "1.6 Template",
+          "title": "The first real website: from custom implementation to an HTML5 UP template",
+          "body": [
+            "With Cloudflare Pages working, the next question was how the website should look and how much I wanted to build myself.",
+            "The first working version was created together with AI assistance, step by step, with HTML, CSS, structure and logic I could understand.",
+            "Eventually I encountered the cost of consistent design, responsive layouts and many small decisions. Developing the website itself could distract from the projects.",
+            "I realized I wanted to show projects rather than reinvent web design. I wanted a modern foundation without sacrificing control or relying on a site builder.",
+            "An HTML5 UP template offered understandable HTML and CSS and avoided unnecessary framework complexity.",
+            "The template provided a starting point and design framework. Structure, content, logic and project decisions remained in my hands."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "platform",
+          "navTitle": "1.7 Platform",
+          "title": "From prototype to project platform",
+          "body": [
+            "With the template in place, my question changed from getting the technology working to deciding what the website should become.",
+            "I wanted a collection of real projects with context, motivation and lessons learned: technically transparent and personal, but not private.",
+            "Projects needed to be independent units with their own detail pages, while sharing a common architecture and repeatable patterns.",
+            "The design could support the content instead of dominating it. The focus became clear descriptions, structure and understandable decisions.",
+            "Actual use exposed duplication and inconsistent details. Rather than failures, these were signs of a growing project.",
+            "There wasn't one breakthrough moment; changes gradually became more controlled, the site less fragile and new ideas easier to accommodate."
+          ]
+        },
+        {
+          "type": "text",
+          "id": "learnings",
+          "navTitle": "1.8 Learnings",
+          "title": "What I learned (and why 4don.com is never finished)",
+          "body": [
+            "There is no finished product at the end of this journey. 4don.com is intended to keep growing technically, personally and in content.",
+            "Many apparent technical problems were caused by assumptions about DNS, caching, deployment, tools or structure. I learned to understand before changing and think about the system as a whole.",
+            "Moving to VS Code, Git and project-based work changed my approach from editing files to managing states, versions and traceable steps.",
+            "AI became a learning partner rather than a shortcut: a way to ask questions, structure ideas and learn with less frustration.",
+            "Past projects often disappeared because of changing disks, lack of time or lack of a clear home. Public documentation helps preserve lessons and make decisions understandable, not present a perfect image.",
+            "The next step is to turn the story into reproducible, detailed instructions at the places where I encountered difficulties.",
+            "4don.com is not a showcase. It is a working notebook, and that is how I want it to remain."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "howto",
+      "title": "How-To",
+      "navTitle": "2. How-To",
       "collapsible": true,
       "defaultOpen": false,
       "chapters": [
         {
           "type": "text",
-          "id": "i18n",
-          "title": "Internationalisierung",
+          "id": "placeholder",
+          "navTitle": "2.1 Coming next",
+          "title": "Coming next",
           "body": [
-            "Alle Inhalte sind sprachabhängig organisiert und werden dynamisch geladen.",
-            "Globale UI-Texte laufen über i18n, Projektinhalte ausschließlich über Content-Dateien."
+            "This section is planned for step-by-step guides to setup, workflow, the content model and deployment."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "deepdive",
+      "title": "Deep Dive",
+      "navTitle": "3. Deep Dive",
+      "collapsible": true,
+      "defaultOpen": false,
+      "chapters": [
+        {
+          "type": "text",
+          "id": "placeholder",
+          "navTitle": "3.1 Coming later",
+          "title": "Coming later",
+          "body": [
+            "This section is planned for best practices, lessons learned, Cloudflare Pages, cache and redirects, localization and architecture."
           ]
         }
       ]
