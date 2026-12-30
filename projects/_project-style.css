@@ -479,7 +479,7 @@
 }
 
 /* Keep white sticky-navigation labels legible over the light article surface. */
-.project-detail #nav {
+body.has-sticky-nav.design-v2.project-detail #nav {
   background: rgba(23, 20, 31, 0.9);
 }
 
