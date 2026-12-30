@@ -60,3 +60,8 @@ Before production, review real iOS/Android and desktop Safari/Firefox, scroll an
 - Create a light, editorial catalog with a dark featured project, responsive images, clear search and tag filters, localized dates, explicit locale links and empty-state feedback.
 - Use new privacy-safe AI-generated concept covers for RMV and Pi-hole, with visible captions on the cards and detail pages. Preserve the active legacy image URLs with safe replacement imagery.
 - Verify filter state, shareable URLs, language changes and responsive behavior before further development.
+
+## Future operations — mailbox and contact workflow
+- Evaluate secure AI-assisted management of dedicated 4DON mailboxes, preserving existing domain addresses. Compare compatible mailbox connectors, forwarding (receive-only unless verified sending is configured), and managed mail hosting before any migration.
+- Review contact-form delivery, reply-to, bilingual success/error states, spam protection, accessibility, privacy requirements and data retention. Keep the existing form service until a replacement is justified and tested end to end.
+- Start with read-only mailbox review and draft replies; require owner approval for outgoing messages, deletion, forwarding, DNS/mail routing changes and any migration. Never commit mailbox credentials, personal mail, or secret configuration. No live changes or test messages until explicitly agreed.
