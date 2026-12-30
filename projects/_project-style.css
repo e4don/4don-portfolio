@@ -478,6 +478,11 @@
   font-size: 0.9rem;
 }
 
+/* Keep white sticky-navigation labels legible over the light article surface. */
+.project-detail #nav {
+  background: rgba(23, 20, 31, 0.9);
+}
+
 /* A restrained, left-aligned article title replaces the legacy splash header. */
 .project-detail .project-document > header.major {
   text-align: left;
@@ -719,6 +724,7 @@
 .project-detail .project-chapter li {
   font-size: 1rem;
   line-height: 1.85;
+  text-align: left;
 }
 
 .project-detail .project-chapter p {
