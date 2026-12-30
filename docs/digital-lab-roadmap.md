@@ -65,3 +65,9 @@ Before production, review real iOS/Android and desktop Safari/Firefox, scroll an
 - Evaluate secure AI-assisted management of dedicated 4DON mailboxes, preserving existing domain addresses. Compare compatible mailbox connectors, forwarding (receive-only unless verified sending is configured), and managed mail hosting before any migration.
 - Review contact-form delivery, reply-to, bilingual success/error states, spam protection, accessibility, privacy requirements and data retention. Keep the existing form service until a replacement is justified and tested end to end.
 - Start with read-only mailbox review and draft replies; require owner approval for outgoing messages, deletion, forwarding, DNS/mail routing changes and any migration. Never commit mailbox credentials, personal mail, or secret configuration. No live changes or test messages until explicitly agreed.
+
+## Project documentation — design iteration 3
+- Use the existing shared project template and renderer, opt into the compact v2 brand shell, and preserve the desktop sticky TOC and mobile panel behavior.
+- Present a dark technical metadata surface beside the cover, followed by restrained light article sections, chapter hierarchy and readable technical copy.
+- Begin with 4DON Portfolio: preserve the eight existing Story chapters and their anchor IDs; recover the earlier How-To material and Deep Dive discussions for an owner-reviewed bilingual content pass rather than inventing project history. The current How-To and Deep Dive placeholder chapters remain until reviewed content is available.
+- Verify both locales, sticky anchor offsets, the active chapter, mobile panels and all three existing project routes before further design work.

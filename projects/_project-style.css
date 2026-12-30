@@ -445,3 +445,329 @@
   color: #58606b;
   background: #f5f2fa;
 }
+
+/* =========================================================
+   v2.0 — Editorial project documentation
+   Opt-in: body.design-v2.project-detail
+   Keep sticky offsets, scroll containers and panel mechanics
+   unchanged. The new rules affect presentation only.
+   ========================================================= */
+
+.project-detail #main > .project-document {
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--lab-gutter);
+  color: var(--lab-ink);
+}
+
+.project-detail .project-topbar {
+  margin-bottom: 1.4rem;
+}
+
+.project-detail #project-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  height: auto;
+  line-height: 1.3;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--lab-radius);
+  box-shadow: inset 0 0 0 1px var(--lab-line);
+  color: var(--lab-purple-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+}
+
+/* A restrained, left-aligned article title replaces the legacy splash header. */
+.project-detail .project-document > header.major {
+  text-align: left;
+  margin: 0 0 1.75rem;
+}
+
+.project-detail #project-kicker {
+  margin: 0 0 0.6rem;
+  color: var(--lab-purple-ink);
+  font-family: 'Source Sans Pro', Helvetica, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-detail #project-kicker::before,
+.project-detail #project-kicker::after {
+  display: none;
+}
+
+.project-detail #project-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.15rem, 5vw, 3.65rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.project-detail #project-subtitle {
+  color: var(--lab-muted);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.65;
+  text-align: left;
+  margin: 0;
+  max-width: 70ch;
+}
+
+/* Pair the cover with one dark, technical information surface. */
+.project-detail .project-hero {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 1.4rem;
+  align-items: stretch;
+  margin: 0 0 2.5rem;
+}
+
+.project-detail .project-cover {
+  border-radius: var(--lab-radius);
+  border: 1px solid var(--lab-line);
+  background: var(--lab-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-detail .project-cover img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.project-detail .project-meta {
+  min-width: 0;
+  background: var(--lab-dark);
+  color: var(--lab-paper);
+  border: 1px solid var(--lab-graphite);
+  border-radius: var(--lab-radius);
+  padding: 1.3rem;
+}
+
+.project-detail .meta-row {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  border-color: rgba(255,255,255,0.12);
+  align-items: baseline;
+  padding: 0.65rem 0;
+  font-family: 'Source Sans Pro', Helvetica, sans-serif;
+  line-height: 1.45;
+}
+
+.project-detail .meta-k {
+  color: var(--lab-lavender);
+  opacity: 1;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.project-detail .meta-v {
+  color: var(--lab-paper);
+  opacity: 1;
+  overflow-wrap: anywhere;
+}
+
+.project-detail .badges {
+  margin: 1rem 0;
+}
+
+.project-detail .badge {
+  border: 1px solid #554568;
+  background: #302440;
+  color: #f0e7ff;
+  border-radius: 0.3rem;
+  font-family: 'Source Sans Pro', Helvetica, sans-serif;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.project-detail .project-meta .actions {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: 0;
+  margin-bottom: 1rem;
+}
+
+.project-detail .project-meta .actions li {
+  padding-left: 0;
+}
+
+.project-detail .project-meta .button {
+  color: var(--lab-paper) !important;
+  box-shadow: inset 0 0 0 1px var(--lab-lavender);
+  border-radius: var(--lab-radius);
+  min-height: 44px;
+  height: auto;
+  line-height: 1.35;
+  padding: 0.7rem 0.9rem;
+}
+
+.project-detail .project-meta .button.primary {
+  background: var(--lab-purple);
+}
+
+.project-detail .project-meta .button:hover {
+  background: var(--lab-graphite);
+  color: var(--lab-lavender) !important;
+}
+
+.project-detail .mini-note {
+  color: #d7d0e4;
+  font-size: 0.77rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Technical reading layout. The existing sticky wrapper remains untouched. */
+.project-detail .project-layout {
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--lab-line);
+  padding-top: 1.65rem;
+}
+
+.project-detail .project-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.project-detail .project-toc-wrap .project-toc {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius);
+}
+
+.project-detail .project-toc__title {
+  color: var(--lab-muted);
+}
+
+.project-detail .project-toc__section > a,
+.project-detail .project-toc__chapters a {
+  display: block;
+  border-bottom: 0;
+  padding: 0.28rem 0.45rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.project-detail .project-toc a.is-active {
+  background: var(--lab-tint);
+  color: var(--lab-purple-ink);
+  box-shadow: inset 3px 0 var(--lab-purple);
+}
+
+/* Readable section hierarchy; native disclosure remains keyboard-operable. */
+.project-detail .project-section {
+  margin: 0 0 1.55rem;
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius);
+}
+
+.project-detail .project-section__summary,
+.project-detail .project-section__title {
+  padding: 0.9rem 1rem;
+  min-height: 44px;
+  font-family: 'Source Sans Pro', Helvetica, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--lab-ink);
+  background: var(--lab-surface);
+  border-radius: var(--lab-radius);
+  margin: 0;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+
+.project-detail .project-section__summary {
+  cursor: pointer;
+}
+
+.project-detail .project-section__summary::marker {
+  color: var(--lab-purple);
+}
+
+.project-detail .project-section[open] > .project-section__summary {
+  border-bottom: 1px solid var(--lab-line);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.project-detail .project-section__inner {
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+}
+
+.project-detail .project-chapter + .project-chapter {
+  margin-top: 1.75rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--lab-line);
+}
+
+.project-detail .project-chapter__title {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-transform: none;
+}
+
+.project-detail .project-chapter p,
+.project-detail .project-chapter li {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.project-detail .project-chapter p {
+  margin: 0 0 1rem;
+}
+
+.project-detail .project-chapter > :last-child {
+  margin-bottom: 0;
+}
+
+.project-detail .project-chapter pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.project-detail .project-section__summary:focus-visible,
+.project-detail #tocPanel a:focus-visible,
+.project-detail #tocPanelToggle:focus-visible {
+  outline: 2px solid var(--lab-purple);
+  outline-offset: 3px;
+}
+
+.project-detail #tocPanelToggle {
+  min-height: 44px;
+  border-radius: var(--lab-radius);
+}
+
+@media screen and (max-width: 980px) {
+  .project-detail .project-hero,
+  .project-detail .project-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-detail .project-hero {
+    margin-bottom: 1.6rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .project-detail #main > .project-document {
+    padding-inline: 1rem;
+  }
+  .project-detail .project-meta,
+  .project-detail .project-section__inner {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-detail .project-toc a {
+    transition: none;
+  }
+}
