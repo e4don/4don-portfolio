@@ -56,12 +56,29 @@
         const selector = mobile ? '#navPanel' : '#nav';
         await until(() => doc.querySelector(selector + ' .lang-switch__btn.is-de') &&
           doc.documentElement.lang === 'de' && win.location.search.includes('lang=de'));
-        if (mobile) {
-          doc.getElementById('navPanelToggle').click();
-          await sleep(600);
-          assert(doc.body.classList.contains('is-navPanel-visible'), 'mobile panel did not open');
-        }
         const button = doc.querySelector(selector + ' .lang-switch__btn');
+        // Interact with the visible surface only, and wait for the panel's
+        // actual geometry instead of sampling an in-progress transition.
+        async function openPanel() {
+          if (!mobile) return;
+          if (!doc.body.classList.contains('is-navPanel-visible')) {
+            doc.getElementById('navPanelToggle').click();
+          }
+          await until(() => {
+            const rect = doc.querySelector('#navPanel').getBoundingClientRect();
+            return doc.body.classList.contains('is-navPanel-visible') &&
+              Math.abs(rect.right - doc.documentElement.clientWidth) <= 2;
+          });
+        }
+        async function closePanel() {
+          if (!mobile) return;
+          if (doc.body.classList.contains('is-navPanel-visible')) {
+            doc.querySelector('#navPanel .close').click();
+          }
+          await until(() => !doc.body.classList.contains('is-navPanel-visible') &&
+            win.getComputedStyle(doc.querySelector('#navPanel')).visibility === 'hidden');
+        }
+        await openPanel();
         // Wait for the CSS transition to settle; a fixed sleep can sample
         // an intermediate frame on a busy or backgrounded browser.
         function thumbOffset() {
@@ -116,6 +133,7 @@
           geometry();
         }
         if (isCatalog) {
+          await closePanel();
           await until(() => catalogCards().length === 3);
           assert(catalogCards()[0].dataset.projectSlug === '4don-portfolio', 'pinned project not first');
           assert(doc.querySelectorAll('.catalog-card__caption').length === 2, 'artwork captions missing');
@@ -132,6 +150,7 @@
           doc.querySelector('#resetFilters').click();
           assert(catalogCards().length === 3, 'reset filter failed');
           searchCatalog('RMV');
+          await openPanel();
           geometry();
         }
         button.click();
@@ -145,14 +164,17 @@
               new URL(link.href).searchParams.get('lang') === 'en'));
           geometry();
         }
+        if (mobile) assert(doc.body.classList.contains('is-navPanel-visible'), 'language switch closed panel');
         if (isCatalog) {
           await until(() => catalogCards().length === 1 &&
             doc.querySelector('.catalog-card__open')?.href.includes('lang=en'));
           assert(doc.querySelector('#projectSearch')?.value === 'RMV', 'language change lost search');
           assert(catalogCards()[0].dataset.projectSlug === 'rmv-morning-display', 'language change lost filtered project');
           assert(doc.querySelector('.catalog-card__caption')?.textContent.includes('AI-generated'), 'caption not translated');
+          await closePanel();
           doc.querySelector('#resetFilters').click();
           assert(catalogCards().length === 3, 'English reset failed');
+          await openPanel();
           geometry();
         }
         if (mobile) assert(doc.body.classList.contains('is-navPanel-visible'), 'language switch closed panel');
